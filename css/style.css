@@ -61,8 +61,12 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;op
 .no-intro .intro{display:none}
 
 /* ---------- nav ---------- */
-.nav{position:fixed;inset:0 0 auto;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:14px clamp(16px,3vw,40px);transition:background .35s,padding .35s,box-shadow .35s}
-.nav.is-scrolled{background:rgba(10,6,5,.78);backdrop-filter:blur(14px) saturate(140%);padding-block:8px;box-shadow:0 1px 0 var(--line)}
+.nav{position:fixed;inset:0 0 auto;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:14px clamp(16px,3vw,40px);transition:padding .35s}
+/* Scrolled backdrop lives on a pseudo-element: backdrop-filter on .nav itself would make it the
+   containing block for the fixed mobile menu, clipping the menu to the bar's height. */
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(10,6,5,.78);backdrop-filter:blur(14px) saturate(140%);box-shadow:0 1px 0 var(--line);opacity:0;transition:opacity .35s;pointer-events:none}
+.nav.is-scrolled::before{opacity:1}
+.nav.is-scrolled{padding-block:8px}
 .nav__logo img{height:56px;width:auto;transition:height .35s;filter:drop-shadow(0 0 12px rgba(255,140,40,.25))}
 .nav.is-scrolled .nav__logo img{height:46px}
 .nav__links{display:flex;gap:clamp(.8rem,1.8vw,1.8rem);font-weight:500;font-size:.98rem}
