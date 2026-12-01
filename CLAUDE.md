@@ -16,7 +16,8 @@ Site for Grill King, a meat BBQ catering business ("לאכול כמו מלכים
 - grillking.net: registered at GoDaddy in the user's own account (sign in with Google). Renews 2027-01-23, ₪99/yr; domain lock on, privacy on. No DNSSEC.
 - DNS: the user's own free Cloudflare account (signed in as the user's Gmail), nameservers **kami / valentin.ns.cloudflare.com** (switched 2026-12-01 from Veritiv's emerson/magali). All records are DNS only (grey cloud):
   - `@` A 185.199.108/109/110/111.153 and `www` CNAME baruchbassa-beep.github.io (GitHub Pages).
-  - **Google Workspace email — must not break:** MX aspmx.l.google.com (1), alt1/alt2.aspmx.l.google.com (5), aspmx2/aspmx3.googlemail.com (10); TXT `v=spf1 include:_spf.google.com ~all`; TXT google-site-verification; `_dmarc` TXT `v=DMARC1; p=none`; 5 legacy `_xmpp-server._tcp` SRV records.
+  - **Google Workspace email — must not break:** MX aspmx.l.google.com (1), alt1/alt2.aspmx.l.google.com (5), aspmx2/aspmx3.googlemail.com (10); TXT `v=spf1 include:_spf.google.com ~all`; TXT google-site-verification; `_dmarc` TXT `v=DMARC1; p=none`; DKIM `google._domainkey` TXT (2048-bit, generated in Google Admin, authentication on since 2026-12-01); 5 legacy `_xmpp-server._tcp` SRV records.
   - Dropped from the old zone: `mail.`, `docs.`, `ftp.` (pointed at the old Veritiv site).
 - HTTPS enforced (2026-12-01). Email verified working both ways after the cutover.
-- Still to do: add DKIM (generate in Google Admin → Apps → Gmail → Authenticate email, add the TXT in Cloudflare, then Start authentication); cancel the old Veritiv hosting once the new site is confirmed.
+- Google Admin is reached with the Workspace admin account (admin.google.com/u/1), not the personal Gmail.
+- Still to do: cancel the old Veritiv hosting once the new site is confirmed.
