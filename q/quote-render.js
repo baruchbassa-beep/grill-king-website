@@ -27,9 +27,10 @@
     var vatRate = q.vatRate == null || q.vatRate === '' ? VAT_DEFAULT : num(q.vatRate);
     var vat = beforeVat * vatRate / 100;
     var exact = round2(beforeVat + vat);
-    // Rounding of the final amount (incl. VAT). Off unless roundTotal is explicitly true, so older quotes don't change.
+    // Rounding of the final amount (incl. VAT) – always DOWN (in the customer's favour).
+    // Off unless roundTotal is explicitly true, so older quotes don't change.
     var step = num(q.roundStep) || 10;
-    var total = q.roundTotal === true && exact > 0 ? Math.round(exact / step) * step : exact;
+    var total = q.roundTotal === true && exact > 0 ? Math.floor(round2(exact / step) + 1e-9) * step : exact;
     var depositPct = q.depositPct == null || q.depositPct === '' ? 20 : num(q.depositPct);
     return {
       subtotal: round2(subtotal), discount: round2(discount), beforeVat: round2(beforeVat),
