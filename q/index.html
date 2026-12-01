@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>הצעת מחיר | גריל קינג</title>
+  <link rel="icon" href="../assets/img/logo-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Suez+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="quote.css" />
+  <link rel="stylesheet" href="sign.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div id="state" class="state"><div class="spinner"></div><p>טוען את הצעת המחיר…</p></div>
+    <div id="doc" hidden></div>
+
+    <section id="signBox" class="sign" hidden>
+      <h2>✍️ אישור וחתימה דיגיטלית</h2>
+      <p class="muted">קראתם את ההצעה? מלאו שם, חתמו באצבע או בעכבר ולחצו אישור.</p>
+      <form id="signForm" novalidate>
+        <div class="row">
+          <label>שם מלא<input id="sName" autocomplete="name" required /></label>
+          <label>ת.ז / ח.פ <small>(לא חובה)</small><input id="sId" inputmode="numeric" /></label>
+        </div>
+        <div class="pad-wrap">
+          <canvas id="pad" aria-label="אזור חתימה"></canvas>
+          <span class="pad-hint" id="padHint">חתמו כאן</span>
+          <button type="button" class="clear" id="padClear">ניקוי</button>
+        </div>
+        <label class="agree"><input type="checkbox" id="sAgree" /> קראתי ואני מאשר/ת את הצעת המחיר ואת התנאים המפורטים בה</label>
+        <p class="err" id="sErr" role="alert"></p>
+        <button class="btn" id="sGo" type="submit">אישור וחתימה</button>
+      </form>
+    </section>
+
+    <section id="done" class="done" hidden>
+      <div class="done__ic">👑</div>
+      <h2>תודה! ההזמנה אושרה</h2>
+      <p>קיבלנו את החתימה ונחזור אליכם בהקדם לתיאום המקדמה והפרטים האחרונים.</p>
+      <div class="done__btns">
+        <a class="btn" href="https://wa.me/972526727364" target="_blank" rel="noopener">💬 וואטסאפ לגריל קינג</a>
+        <button class="btn btn--ghost" onclick="window.print()">🖨️ הדפסה / שמירה כ-PDF</button>
+      </div>
+    </section>
+
+    <p class="tools" id="tools" hidden><button class="link" onclick="window.print()">🖨️ הדפסה / שמירה כ-PDF</button></p>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="quote-render.js"></script>
+  <script src="sign.js"></script>
+</body>
+</html>
