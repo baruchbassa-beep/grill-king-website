@@ -1,6 +1,6 @@
 # Grill King website
 
-Site for Grill King, a meat BBQ catering business ("לאכול כמו מלכים"). The old site is https://grillking.net/.
+Site for Grill King, a meat BBQ catering business ("לאכול כמו מלכים"). This new site replaced the old Veritiv-built one at https://grillking.net/ on 2026-12-01.
 
 - Plain HTML/CSS/JS with no build step: `index.html`, `css/style.css`, `js/fire.js` (WebGL flames + embers), `js/main.js` (interactions + event builder).
 - Run: `npm run dev` → http://localhost:3000 (zero-dependency `server.js`).
@@ -12,13 +12,10 @@ Site for Grill King, a meat BBQ catering business ("לאכול כמו מלכים
 
 ## Hosting & domain
 - GitHub: https://github.com/baruchbassa-beep/grill-king-website (branch `main`, public). GitHub Pages deploys from `main` / root. Every push goes live automatically, with no deploy limit.
-- Temporary URL (live since 2026-12-01): https://baruchbassa-beep.github.io/grill-king-website/
-- grillking.net: registered at GoDaddy (expires **2027-01-23** — must renew). DNS runs on Cloudflare (emerson/magali.ns.cloudflare.com), probably Veritiv's account (they built the old site). The records are proxied, so subdomains (mail., calendar., docs., sites., ftp.) can't be seen from outside.
-- **Google Workspace (G Suite) email is live on the domain. It must not break.** Known records: MX aspmx.l.google.com (1), alt1/alt2.aspmx.l.google.com (5), aspmx2/aspmx3.googlemail.com (10). TXT `v=spf1 include:_spf.google.com ?all` and `google-site-verification=FNtpONJUBf__Hl6r3FJGMFCl8BrZ-d3fXT3PDD0vzhg`.
-- Cutover plan (agreed 2026-12-01):
-  1. Get the full Cloudflare zone export (from Veritiv) and the DNS records Workspace lists for the domain.
-  2. Lower TTL.
-  3. Preferred: stay on Cloudflare and change only `@` to the GitHub A records (185.199.108–111.153) and `www` to a CNAME for baruchbassa-beep.github.io.
-  4. Only after that, add a CNAME file with `grillking.net`, set the custom domain in Pages and enforce HTTPS.
-  5. Test email both ways, the site and a lead.
-  Don't switch nameservers to GoDaddy without the full zone export.
+- Live at https://grillking.net since 2026-12-01 (`CNAME` file in repo; custom domain set in Pages). Old temporary URL https://baruchbassa-beep.github.io/grill-king-website/ redirects there.
+- grillking.net: registered at GoDaddy in the user's own account (sign in with Google). Renews 2027-01-23, ₪99/yr; domain lock on, privacy on. No DNSSEC.
+- DNS: the user's own free Cloudflare account (signed in as the user's Gmail), nameservers **kami / valentin.ns.cloudflare.com** (switched 2026-12-01 from Veritiv's emerson/magali). All records are DNS only (grey cloud):
+  - `@` A 185.199.108/109/110/111.153 and `www` CNAME baruchbassa-beep.github.io (GitHub Pages).
+  - **Google Workspace email — must not break:** MX aspmx.l.google.com (1), alt1/alt2.aspmx.l.google.com (5), aspmx2/aspmx3.googlemail.com (10); TXT `v=spf1 include:_spf.google.com ~all`; TXT google-site-verification; `_dmarc` TXT `v=DMARC1; p=none`; 5 legacy `_xmpp-server._tcp` SRV records.
+  - Dropped from the old zone: `mail.`, `docs.`, `ftp.` (pointed at the old Veritiv site).
+- Still to do: enforce HTTPS in Pages once the certificate is issued; add DKIM (generate in Google Admin → Apps → Gmail → Authenticate email, add the TXT in Cloudflare, then Start authentication); cancel the old Veritiv hosting once the new site is confirmed.
