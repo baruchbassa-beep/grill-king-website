@@ -342,7 +342,7 @@
       L.push('👥 אורחים: ' + s.guests + (s.veg > 0 ? ' | צמחונים: ' + s.veg : '') + (s.kids > 0 ? ' | ילדים: ' + s.kids : ''));
       L.push('🔥 מסלול: ' + (s.pkgName ? s.pkgName + ' (₪' + s.pkgVal + ' לאדם)' : '-'));
       if (s.addons.length) L.push('✨ שדרוגים: ' + s.addons.join(', '));
-      if (s.extras.length) L.push('🍽️ הפקה וכשרות: ' + s.extras.join(', '));
+      if (s.extras.length) L.push('🍽️ שדרוגים בתמחור נפרד: ' + s.extras.join(', '));
       L.push('💰 הערכה: ' + fmt(s.total) + ' + מע"מ (' + fmt(s.per) + ' לאדם)');
       L.push('');
       L.push('🙋 שם: ' + f.name.value.trim());
