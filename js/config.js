@@ -5,5 +5,5 @@
    הוראות התקנה: google-apps-script/README.md                         */
 window.GK_CONFIG = {
   whatsapp: '972526727364',
-  leadsEndpoint: 'https://script.google.com/macros/s/AKfycbwEElV28zFEVVrNLJxaum_NrI42BNiX6cUoXp8mA6TV9p1Wd3R8v-w8RXi1tRXZGaJG/exec'
+  leadsEndpoint: 'https://script.google.com/macros/s/AKfycbwj4oaX-1pESPH8GbUyu6pg8v474K5PdKmKoPZGlV0oqLdtHfE9KBOAA_MubOWj3Rkv/exec'
 };
