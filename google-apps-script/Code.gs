@@ -146,6 +146,7 @@ function quoteSave_(q, by) {
     if (prev) { // שדות שרק השרת קובע
       q.token = prev.token; q.number = prev.number; q.createdAt = prev.createdAt;
       q.sentAt = prev.sentAt; q.viewedAt = prev.viewedAt; q.signedAt = prev.signedAt; q.signer = prev.signer;
+      q.views = prev.views; q.viewCount = prev.viewCount; q.lastViewedAt = prev.lastViewedAt; q.sends = prev.sends; q.lastSentAt = prev.lastSentAt;
       // הסטטוס נקבע בשרת (שליחה/צפייה/חתימה). מהתוכנה אפשר רק לבטל הצעה או להחזיר מבוטלת לטיוטה.
       if (prev.status === 'signed') throw new Error('הצעה חתומה נעולה לעריכה – צרו עותק חדש');
       if (q.status === 'declined') { /* ביטול */ }
@@ -207,13 +208,18 @@ function quoteEmail_(x) {
 function publicQuoteGet_(d) {
   var q = findQuoteByToken_(d.token);
   if (!q) return { ok: false, error: 'not found' };
-  if (!q.viewedAt && !d.preview) {
+  if (!d.preview) {
+    // כל פתיחה נרשמת: זמן, מכשיר ודפדפן (מי בדיוק צפה – אי אפשר לדעת, הקישור לא מזהה אדם)
     withLock_(function () {
       q = findQuoteByToken_(d.token);
-      q.viewedAt = iso_(new Date());
+      var now = iso_(new Date()), dev = device_(d.ua);
+      q.viewedAt = q.viewedAt || now;
+      q.lastViewedAt = now;
+      q.viewCount = (q.viewCount || 0) + 1;
+      q.views = (q.views || []).concat([{ at: now, device: dev }]).slice(-50);
       if (q.status === 'sent' || q.status === 'draft') q.status = 'viewed';
       quoteWrite_(q);
-      log_(q.leadId, q.id, 'צפייה', 'הלקוח פתח את הצעה ' + q.number, 'לקוח');
+      log_(q.leadId, q.id, 'צפייה', 'הצעה ' + q.number + ' נפתחה (צפייה ' + q.viewCount + ') · ' + dev, 'לקוח');
     });
   }
   var s = settingsAll_();
@@ -246,8 +252,19 @@ function publicQuoteSign_(d) {
   return out;
 }
 
+function device_(ua) {
+  ua = String(ua || '');
+  if (!ua) return 'מכשיר לא ידוע';
+  var kind = /iPad|Tablet/i.test(ua) ? 'טאבלט' : /Mobi|Android|iPhone/i.test(ua) ? 'נייד' : 'מחשב';
+  var os = /iPhone|iPad|iOS/i.test(ua) ? 'iOS' : /Android/i.test(ua) ? 'Android' : /Windows/i.test(ua) ? 'Windows' : /Mac OS/i.test(ua) ? 'Mac' : '';
+  var br = /WhatsApp/i.test(ua) ? 'וואטסאפ' : /FBAN|FBAV|Instagram/i.test(ua) ? 'פייסבוק/אינסטגרם' : /Edg\//.test(ua) ? 'Edge' : /SamsungBrowser/.test(ua) ? 'Samsung' :
+    /CriOS|Chrome\//.test(ua) ? 'Chrome' : /Firefox|FxiOS/.test(ua) ? 'Firefox' : /Safari/.test(ua) ? 'Safari' : '';
+  return [kind, os, br].filter(String).join(' · ');
+}
+
 function publicQuote_(q) {
   var p = JSON.parse(JSON.stringify(q));
+  delete p.views; delete p.viewCount; delete p.lastViewedAt;
   delete p.leadId; delete p.internalNotes; delete p.sends; delete p.token;
   if (p.signer) delete p.signer.ua;
   return p;

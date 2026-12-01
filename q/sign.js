@@ -29,7 +29,7 @@
   }
 
   if (!EP || token.length < 16) return fail('הקישור לא תקין');
-  post({ action: 'quote.get', token: token })
+  post({ action: 'quote.get', token: token, ua: navigator.userAgent })
     .then(function (r) { if (!r.ok) return fail(r.error === 'not found' ? 'ההצעה לא נמצאה' : 'אירעה שגיאה, נסו שוב'); show(r); })
     .catch(function () { fail('אין חיבור. נסו לרענן את הדף'); });
 
