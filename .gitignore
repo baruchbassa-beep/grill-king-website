@@ -1,0 +1,6 @@
+# Raw source material (quote PDF pages, extracted images) - not part of the site
+_source/
+node_modules/
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
