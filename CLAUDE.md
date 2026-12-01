@@ -20,4 +20,4 @@ Site for Grill King, a meat BBQ catering business ("לאכול כמו מלכים
   - Dropped from the old zone: `mail.`, `docs.`, `ftp.` (pointed at the old Veritiv site).
 - HTTPS enforced (2026-12-01). Email verified working both ways after the cutover.
 - Google Admin is reached with the Workspace admin account (admin.google.com/u/1), not the personal Gmail.
-- Still to do: cancel the old Veritiv hosting once the new site is confirmed.
+- Veritiv (David) was told on 2026-12-01 that the move is done and the old hosting can be cancelled. Nothing depends on them anymore.
