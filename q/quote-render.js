@@ -26,11 +26,14 @@
     var beforeVat = subtotal - discount;
     var vatRate = q.vatRate == null || q.vatRate === '' ? VAT_DEFAULT : num(q.vatRate);
     var vat = beforeVat * vatRate / 100;
-    var total = beforeVat + vat;
+    var exact = round2(beforeVat + vat);
+    // Rounding of the final amount (incl. VAT). Off unless roundTotal is explicitly true, so older quotes don't change.
+    var step = num(q.roundStep) || 10;
+    var total = q.roundTotal === true && exact > 0 ? Math.round(exact / step) * step : exact;
     var depositPct = q.depositPct == null || q.depositPct === '' ? 20 : num(q.depositPct);
     return {
       subtotal: round2(subtotal), discount: round2(discount), beforeVat: round2(beforeVat),
-      vatRate: vatRate, vat: round2(vat), total: round2(total),
+      vatRate: vatRate, vat: round2(vat), exact: exact, rounding: round2(total - exact), total: round2(total),
       depositPct: depositPct, deposit: round2(total * depositPct / 100),
       perGuest: guests ? round2(beforeVat / guests) : 0
     };
@@ -119,6 +122,7 @@
       (t.discount ? '<dt>סכום ביניים</dt><dd>' + money(t.subtotal) + '</dd><dt>הנחה' + (q.discount && q.discount.type === 'percent' ? ' (' + esc(q.discount.value) + '%)' : '') + '</dt><dd>−' + money(t.discount) + '</dd>' : '') +
       '<dt>סה״כ לפני מע״מ</dt><dd>' + money(t.beforeVat) + '</dd>' +
       '<dt>מע״מ ' + esc(t.vatRate) + '%</dt><dd>' + money(t.vat) + '</dd>' +
+      (t.rounding ? '<dt>עיגול</dt><dd>' + (t.rounding < 0 ? '−' : '+') + money(Math.abs(t.rounding)) + '</dd>' : '') +
       '<dt class="gkq-grand">סה״כ לתשלום</dt><dd class="gkq-grand">' + money(t.total) + '</dd>' +
       (t.depositPct ? '<dt>מקדמה בחתימה (' + esc(t.depositPct) + '%)</dt><dd>' + money(t.deposit) + '</dd>' : '') +
       '</dl>' + (t.perGuest ? '<p class="gkq-pp">' + money(t.perGuest) + ' לסועד לפני מע״מ</p>' : '') + '</div></section>');
