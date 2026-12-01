@@ -18,4 +18,5 @@ Site for Grill King, a meat BBQ catering business ("לאכול כמו מלכים
   - `@` A 185.199.108/109/110/111.153 and `www` CNAME baruchbassa-beep.github.io (GitHub Pages).
   - **Google Workspace email — must not break:** MX aspmx.l.google.com (1), alt1/alt2.aspmx.l.google.com (5), aspmx2/aspmx3.googlemail.com (10); TXT `v=spf1 include:_spf.google.com ~all`; TXT google-site-verification; `_dmarc` TXT `v=DMARC1; p=none`; 5 legacy `_xmpp-server._tcp` SRV records.
   - Dropped from the old zone: `mail.`, `docs.`, `ftp.` (pointed at the old Veritiv site).
-- Still to do: enforce HTTPS in Pages once the certificate is issued; add DKIM (generate in Google Admin → Apps → Gmail → Authenticate email, add the TXT in Cloudflare, then Start authentication); cancel the old Veritiv hosting once the new site is confirmed.
+- HTTPS enforced (2026-12-01). Email verified working both ways after the cutover.
+- Still to do: add DKIM (generate in Google Admin → Apps → Gmail → Authenticate email, add the TXT in Cloudflare, then Start authentication); cancel the old Veritiv hosting once the new site is confirmed.
