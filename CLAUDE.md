@@ -14,8 +14,9 @@ Site for Grill King, a meat BBQ catering business ("לאכול כמו מלכים
 ## Privacy & accessibility
 - `privacy/` (policy) and `accessibility/` (statement), styled by `css/legal.css`; linked from the site footer and `q/`. Legal entity: קייטרינג גריל קינג, partnership 558334835, סוקולוב 53 הרצליה; accessibility contact: ברוך. Retention promised: 24 months for leads that did not close, 7 years for orders (deletion is manual).
 - The statement lists only what was really done and tested. Update it when that changes, and never claim full compliance without a licensed accessibility expert's check. New data collected, stored or sent anywhere → update the policy and the notices by the forms.
+- No cookie banner on purpose: the site sets no cookies and has no trackers (checked live 2026-12-02). Adding analytics or a pixel means adding real consent first.
 - Fonts are self-hosted (`css/fonts.css`, `assets/fonts/`); don't bring back Google Fonts or add trackers without updating the policy.
-- Keep: keyboard access, text errors (`.ferr`), the pause-motion button (`#motionBtn`, localStorage `gk-motion`), typed signature in `q/`.
+- Keep: keyboard access, text errors (`.ferr`), the accessibility menu (`js/a11y.js`: text size, contrast, links, stop animations; localStorage `gk-a11y`, `gk-motion`; not on `q/`), typed signature in `q/`.
 
 ## Hosting & domain
 - GitHub: https://github.com/baruchbassa-beep/grill-king-website (branch `main`, public). GitHub Pages deploys from `main` / root. Every push goes live automatically, with no deploy limit.
