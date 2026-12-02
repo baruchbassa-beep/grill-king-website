@@ -11,6 +11,12 @@ Site for Grill King, a meat BBQ catering business ("לאכול כמו מלכים
 - Prices and menu come from the 2026 quote PDF (G:\האחסון שלי\Grill king\הצעות מחיר לאירוע\הצעות מחיר 2026). Prices are per person, before VAT (18%). Reusable dishes, tables and chairs are paid upgrades priced separately in the quote — never imply they're included. Mehadrin kashrut is on request at no extra charge.
 - `_source/` holds extracted PDF pages and images. It's not served, and git ignores it.
 
+## Privacy & accessibility
+- `privacy/` (policy) and `accessibility/` (statement), styled by `css/legal.css`; linked from the site footer and `q/`. Legal entity: קייטרינג גריל קינג, partnership 558334835, סוקולוב 53 הרצליה; accessibility contact: ברוך. Retention promised: 24 months for leads that did not close, 7 years for orders (deletion is manual).
+- The statement lists only what was really done and tested. Update it when that changes, and never claim full compliance without a licensed accessibility expert's check. New data collected, stored or sent anywhere → update the policy and the notices by the forms.
+- Fonts are self-hosted (`css/fonts.css`, `assets/fonts/`); don't bring back Google Fonts or add trackers without updating the policy.
+- Keep: keyboard access, text errors (`.ferr`), the pause-motion button (`#motionBtn`, localStorage `gk-motion`), typed signature in `q/`.
+
 ## Hosting & domain
 - GitHub: https://github.com/baruchbassa-beep/grill-king-website (branch `main`, public). GitHub Pages deploys from `main` / root. Every push goes live automatically, with no deploy limit.
 - Live at https://grillking.net since 2026-12-01 (`CNAME` file in repo; custom domain set in Pages). Old temporary URL https://baruchbassa-beep.github.io/grill-king-website/ redirects there.

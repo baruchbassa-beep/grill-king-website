@@ -17,12 +17,11 @@
   {"@context":"https://schema.org","@type":"FoodEstablishment","name":"Grill King – גריל קינג","alternateName":"גריל קינג","description":"קייטרינג בשרי על האש לאירועים · 27 שנות ניסיון · כשרות רבנות","url":"https://grillking.net/","telephone":"+972-52-672-7364","image":"https://grillking.net/assets/img/steak-fire.jpg","servesCuisine":"בשרים על האש","priceRange":"₪₪","areaServed":"IL","address":{"@type":"PostalAddress","addressLocality":"הרצליה","addressCountry":"IL"},"sameAs":["https://www.instagram.com/_grill_king/","https://www.facebook.com/Grill-king-223039218240711/"]}
   </script>
   <link rel="icon" href="assets/img/logo-dark.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&family=Suez+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/fonts.css" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <a class="skip" href="#top">דלגו לתוכן הראשי</a>
 
   <!-- Intro: ignition -->
   <div class="intro" id="intro" aria-hidden="true">
@@ -45,16 +44,16 @@
       <a href="#faq">שאלות</a>
     </nav>
     <div class="nav__cta">
-      <a class="nav__phone" href="tel:0526727364" aria-label="התקשרו אלינו">
+      <a class="nav__phone" href="tel:0526727364" aria-label="התקשרו אלינו: 052-6727364">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
         <span>052-6727364</span>
       </a>
       <a href="#build" class="btn btn--fire btn--sm">בונים אירוע</a>
-      <button class="nav__burger" id="burger" aria-label="פתיחת תפריט" aria-expanded="false"><span></span><span></span><span></span></button>
+      <button class="nav__burger" id="burger" aria-label="תפריט" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
     </div>
   </header>
 
-  <main id="top">
+  <main id="top" tabindex="-1">
 
     <!-- HERO -->
     <section class="hero" id="hero">
@@ -259,74 +258,74 @@
         <h2 class="h2 center reveal">מה עולה <em>על האש?</em></h2>
 
         <div class="tabs reveal" role="tablist" aria-label="קטגוריות תפריט">
-          <button role="tab" class="tab is-active" aria-selected="true" data-tab="mains">מנות עיקריות</button>
-          <button role="tab" class="tab" aria-selected="false" data-tab="premium">פרימיום 🔥</button>
-          <button role="tab" class="tab" aria-selected="false" data-tab="salads">סלטים</button>
-          <button role="tab" class="tab" aria-selected="false" data-tab="sides">תוספות</button>
-          <button role="tab" class="tab" aria-selected="false" data-tab="sweet">קינוחים ושתייה</button>
+          <button type="button" role="tab" class="tab is-active" id="tab-mains" aria-controls="panel-mains" aria-selected="true" data-tab="mains">מנות עיקריות</button>
+          <button type="button" role="tab" class="tab" id="tab-premium" aria-controls="panel-premium" aria-selected="false" data-tab="premium">פרימיום 🔥</button>
+          <button type="button" role="tab" class="tab" id="tab-salads" aria-controls="panel-salads" aria-selected="false" data-tab="salads">סלטים</button>
+          <button type="button" role="tab" class="tab" id="tab-sides" aria-controls="panel-sides" aria-selected="false" data-tab="sides">תוספות</button>
+          <button type="button" role="tab" class="tab" id="tab-sweet" aria-controls="panel-sweet" aria-selected="false" data-tab="sweet">קינוחים ושתייה</button>
           <span class="tabs__ink" aria-hidden="true"></span>
         </div>
 
         <div class="panels">
-          <div class="panel is-active" data-panel="mains" role="tabpanel">
+          <div class="panel is-active" data-panel="mains" id="panel-mains" role="tabpanel" aria-labelledby="tab-mains" tabindex="0">
             <div class="dishes">
-              <div class="dish"><h4>שיפודי פרגית</h4><p>שיפודי פרגית עסיסיים במבחר תיבולים</p></div>
-              <div class="dish"><h4>סטייק פרגית</h4><p>סטייק פרגית איכותי במרינדה מיוחדת</p></div>
-              <div class="dish"><h4>קבב כבש</h4><p>קבב מבשר כבש בתיבול סודי</p></div>
-              <div class="dish"><h4>קבבוני טלה</h4><p>קבבים קטנים מבשר טלה רך</p></div>
-              <div class="dish"><h4>צ'וריסו</h4><p>נקניקיות צ'וריסו מבשר איכותי ביותר</p></div>
-              <div class="dish"><h4>מרגז</h4><p>נקניקיות מרגז חריפות לפי מיטב המסורת</p></div>
-              <div class="dish"><h4>כבד עוף</h4><p>כבדי עוף על האש בתיבול עם מלח גס</p></div>
-              <div class="dish"><h4>לבבות עוף</h4><p>שיפודי לבבות עוף צלויים על המנגל</p></div>
-              <div class="dish"><h4>סטייק בורגר</h4><p>המבורגר אנטריקוט עבה, קצוץ בצורה גסה</p></div>
+              <div class="dish"><h3>שיפודי פרגית</h3><p>שיפודי פרגית עסיסיים במבחר תיבולים</p></div>
+              <div class="dish"><h3>סטייק פרגית</h3><p>סטייק פרגית איכותי במרינדה מיוחדת</p></div>
+              <div class="dish"><h3>קבב כבש</h3><p>קבב מבשר כבש בתיבול סודי</p></div>
+              <div class="dish"><h3>קבבוני טלה</h3><p>קבבים קטנים מבשר טלה רך</p></div>
+              <div class="dish"><h3>צ'וריסו</h3><p>נקניקיות צ'וריסו מבשר איכותי ביותר</p></div>
+              <div class="dish"><h3>מרגז</h3><p>נקניקיות מרגז חריפות לפי מיטב המסורת</p></div>
+              <div class="dish"><h3>כבד עוף</h3><p>כבדי עוף על האש בתיבול עם מלח גס</p></div>
+              <div class="dish"><h3>לבבות עוף</h3><p>שיפודי לבבות עוף צלויים על המנגל</p></div>
+              <div class="dish"><h3>סטייק בורגר</h3><p>המבורגר אנטריקוט עבה, קצוץ בצורה גסה</p></div>
             </div>
           </div>
-          <div class="panel" data-panel="premium" role="tabpanel">
+          <div class="panel" data-panel="premium" id="panel-premium" role="tabpanel" aria-labelledby="tab-premium" tabindex="0">
             <div class="dishes">
-              <div class="dish dish--hot"><h4>אצבעות אנטריקוט</h4><p>נתח אנטריקוט משובח עשוי במידה הרצויה</p></div>
-              <div class="dish dish--hot"><h4>שיפודי אנטריקוט</h4><p>שיפודי אנטריקוט רך רך, ממולח ומפולפל</p></div>
-              <div class="dish dish--hot"><h4>שקדים של עגל <span class="tag">+₪25</span></h4><p>חלוויאת – למביני דבר בלבד</p></div>
-              <div class="dish dish--hot"><h4>צלעות טלה <span class="tag">+₪40</span></h4><p>צלעות טלה עסיסיות צרובות קלות על המנגל</p></div>
-              <div class="dish dish--hot"><h4>סטייק פילה <span class="tag">+₪40</span></h4><p>סטייק פילה עסיסי, צרוב על הגריל</p></div>
-              <div class="dish dish--hot"><h4>כבד אווז <span class="tag">+₪70</span></h4><p>כבד אווז מוכן לשלמות</p></div>
-              <div class="dish dish--hot"><h4>דג סלמון <span class="tag">+₪25</span></h4><p>שרוי במרינדת שזיפים מתוקה ומדהימה</p></div>
+              <div class="dish dish--hot"><h3>אצבעות אנטריקוט</h3><p>נתח אנטריקוט משובח עשוי במידה הרצויה</p></div>
+              <div class="dish dish--hot"><h3>שיפודי אנטריקוט</h3><p>שיפודי אנטריקוט רך רך, ממולח ומפולפל</p></div>
+              <div class="dish dish--hot"><h3>שקדים של עגל <span class="tag">+₪25</span></h3><p>חלוויאת – למביני דבר בלבד</p></div>
+              <div class="dish dish--hot"><h3>צלעות טלה <span class="tag">+₪40</span></h3><p>צלעות טלה עסיסיות צרובות קלות על המנגל</p></div>
+              <div class="dish dish--hot"><h3>סטייק פילה <span class="tag">+₪40</span></h3><p>סטייק פילה עסיסי, צרוב על הגריל</p></div>
+              <div class="dish dish--hot"><h3>כבד אווז <span class="tag">+₪70</span></h3><p>כבד אווז מוכן לשלמות</p></div>
+              <div class="dish dish--hot"><h3>דג סלמון <span class="tag">+₪25</span></h3><p>שרוי במרינדת שזיפים מתוקה ומדהימה</p></div>
             </div>
             <p class="muted small">התוספת לאדם, בנוסף למחיר המסלול.</p>
           </div>
-          <div class="panel" data-panel="salads" role="tabpanel">
+          <div class="panel" data-panel="salads" id="panel-salads" role="tabpanel" aria-labelledby="tab-salads" tabindex="0">
             <div class="dishes dishes--compact">
-              <div class="dish"><h4>חומוס</h4><p>חומוס ביתי, קטיפתי וטעים</p></div>
-              <div class="dish"><h4>טחינה</h4><p>מתכון מיוחד לטחינה מדהימה</p></div>
-              <div class="dish"><h4>מטבוחה</h4><p>עגבניות, פלפלים ושום, פיקנטי</p></div>
-              <div class="dish"><h4>סלט טורקי</h4><p>סלט טורקי מסורתי</p></div>
-              <div class="dish"><h4>סלט סלק</h4><p>סלט טרי מתובל עדין</p></div>
-              <div class="dish"><h4>גזר עם לימון</h4><p>גזר מגורד עם לימון סחוט טרי</p></div>
-              <div class="dish"><h4>כרוב שמיר</h4><p>הסלט ששום ארוחה בשרית לא שלמה בלעדיו</p></div>
-              <div class="dish"><h4>כרוב סיני</h4><p>מהמטבח האסייתי, הולך נהדר עם בשר</p></div>
-              <div class="dish"><h4>חציל רומני</h4><p>חציל קלוי, שום ופלפל קצוצים דק דק</p></div>
-              <div class="dish"><h4>חציל במיונז</h4><p>הסלט המוכר והאהוב בהכנה במקום</p></div>
-              <div class="dish"><h4>פלפל רצועות</h4><p>פלפל קלוי ברוטב הבית</p></div>
-              <div class="dish"><h4>סלט ירקות</h4><p>חתוך גס – עגבניות, מלפפון, חסה ובצל, שמן זית ולימון</p></div>
+              <div class="dish"><h3>חומוס</h3><p>חומוס ביתי, קטיפתי וטעים</p></div>
+              <div class="dish"><h3>טחינה</h3><p>מתכון מיוחד לטחינה מדהימה</p></div>
+              <div class="dish"><h3>מטבוחה</h3><p>עגבניות, פלפלים ושום, פיקנטי</p></div>
+              <div class="dish"><h3>סלט טורקי</h3><p>סלט טורקי מסורתי</p></div>
+              <div class="dish"><h3>סלט סלק</h3><p>סלט טרי מתובל עדין</p></div>
+              <div class="dish"><h3>גזר עם לימון</h3><p>גזר מגורד עם לימון סחוט טרי</p></div>
+              <div class="dish"><h3>כרוב שמיר</h3><p>הסלט ששום ארוחה בשרית לא שלמה בלעדיו</p></div>
+              <div class="dish"><h3>כרוב סיני</h3><p>מהמטבח האסייתי, הולך נהדר עם בשר</p></div>
+              <div class="dish"><h3>חציל רומני</h3><p>חציל קלוי, שום ופלפל קצוצים דק דק</p></div>
+              <div class="dish"><h3>חציל במיונז</h3><p>הסלט המוכר והאהוב בהכנה במקום</p></div>
+              <div class="dish"><h3>פלפל רצועות</h3><p>פלפל קלוי ברוטב הבית</p></div>
+              <div class="dish"><h3>סלט ירקות</h3><p>חתוך גס – עגבניות, מלפפון, חסה ובצל, שמן זית ולימון</p></div>
             </div>
           </div>
-          <div class="panel" data-panel="sides" role="tabpanel">
+          <div class="panel" data-panel="sides" id="panel-sides" role="tabpanel" aria-labelledby="tab-sides" tabindex="0">
             <div class="dishes">
-              <div class="dish"><h4>מג'דרה</h4><p>תוספת מושלמת עם בצל ועדשים שחורות</p></div>
-              <div class="dish"><h4>צ'יפס</h4><p>תפו"א אדמה טרי חתוך למלבנים ארוכים</p></div>
-              <div class="dish"><h4>תפודים</h4><p>תפו"א אפויים ברוזמרין ושום</p></div>
-              <div class="dish"><h4>אנטיפסטי</h4><p>ירקות צלויים על המנגל – חצילים, פלפלים, ראשי שום, בטטה</p></div>
-              <div class="dish"><h4>פטריות שמפיניון</h4><p>צרובות על הגריל ברוטב צ'ילי ופסטו</p></div>
+              <div class="dish"><h3>מג'דרה</h3><p>תוספת מושלמת עם בצל ועדשים שחורות</p></div>
+              <div class="dish"><h3>צ'יפס</h3><p>תפו"א אדמה טרי חתוך למלבנים ארוכים</p></div>
+              <div class="dish"><h3>תפודים</h3><p>תפו"א אפויים ברוזמרין ושום</p></div>
+              <div class="dish"><h3>אנטיפסטי</h3><p>ירקות צלויים על המנגל – חצילים, פלפלים, ראשי שום, בטטה</p></div>
+              <div class="dish"><h3>פטריות שמפיניון</h3><p>צרובות על הגריל ברוטב צ'ילי ופסטו</p></div>
             </div>
             <p class="muted small">₪20 לאדם לכל תוספת.</p>
           </div>
-          <div class="panel" data-panel="sweet" role="tabpanel">
+          <div class="panel" data-panel="sweet" id="panel-sweet" role="tabpanel" aria-labelledby="tab-sweet" tabindex="0">
             <div class="sweet">
               <img src="assets/img/desserts.jpg" alt="מגוון קינוחים ופירות העונה" loading="lazy" />
               <div class="dishes">
-                <div class="dish"><h4>פירות העונה חתוכים <span class="tag">₪20</span></h4><p>אבטיח, מלון וענבים</p></div>
-                <div class="dish"><h4>קינוחים פרווה בכוסות <span class="tag">₪25</span></h4><p>מגוון קינוחים אישיים</p></div>
-                <div class="dish"><h4>שתייה לבחירה <span class="tag">₪15</span></h4><p>קולה, זירו, ספרייט, ספרייט דיאט, מים מינרליים, פאנטה, תות-בננה, תפוזים, ענבים, אשכוליות, נסטי בטעמים</p></div>
-                <div class="dish"><h4>סכו"ם חד-פעמי מהודר <span class="tag">₪15</span></h4><p>לשדרוג השולחן</p></div>
+                <div class="dish"><h3>פירות העונה חתוכים <span class="tag">₪20</span></h3><p>אבטיח, מלון וענבים</p></div>
+                <div class="dish"><h3>קינוחים פרווה בכוסות <span class="tag">₪25</span></h3><p>מגוון קינוחים אישיים</p></div>
+                <div class="dish"><h3>שתייה לבחירה <span class="tag">₪15</span></h3><p>קולה, זירו, ספרייט, ספרייט דיאט, מים מינרליים, פאנטה, תות-בננה, תפוזים, ענבים, אשכוליות, נסטי בטעמים</p></div>
+                <div class="dish"><h3>סכו"ם חד-פעמי מהודר <span class="tag">₪15</span></h3><p>לשדרוג השולחן</p></div>
               </div>
             </div>
             <p class="muted small">המחירים לאדם. כלים רב-פעמיים, שולחנות וכסאות הם שדרוג בתוספת תשלום ומתומחרים בנפרד בהצעת המחיר.</p>
@@ -345,6 +344,7 @@
 
         <div class="wiz reveal" id="wiz">
           <!-- progress -->
+          <p class="sr-only" id="wizStatus" role="status"></p>
           <div class="wiz__progress" aria-hidden="true">
             <div class="wiz__bar"><span id="wizBar"></span></div>
             <ol class="wiz__dots" id="wizDots">
@@ -357,7 +357,7 @@
 
               <!-- 1: type -->
               <section class="wstep is-active" data-step="0">
-                <h3 class="wstep__q">איזה אירוע חוגגים? 🎉</h3>
+                <h3 class="wstep__q" tabindex="-1">איזה אירוע חוגגים? 🎉</h3>
                 <div class="opts opts--cards" data-field="type">
                   <label class="opt"><input type="radio" name="type" value="יום הולדת" data-rec="gold" /><span><i>🎂</i>יום הולדת</span></label>
                   <label class="opt"><input type="radio" name="type" value="חתונה / אירוסין" data-rec="plat" /><span><i>💍</i>חתונה / אירוסין</span></label>
@@ -372,7 +372,7 @@
 
               <!-- 2: when & where -->
               <section class="wstep" data-step="1">
-                <h3 class="wstep__q">מתי ואיפה? 📍</h3>
+                <h3 class="wstep__q" tabindex="-1">מתי ואיפה? 📍</h3>
                 <div class="f2">
                   <label class="fld"><input type="date" name="date" id="wDate" placeholder=" " /><span>תאריך האירוע</span></label>
                   <label class="fld"><input name="city" id="wCity" list="cities" placeholder=" " autocomplete="address-level2" /><span>עיר / יישוב</span></label>
@@ -399,10 +399,10 @@
 
               <!-- 3: guests -->
               <section class="wstep" data-step="2">
-                <h3 class="wstep__q">כמה אורחים מגיעים? 👥</h3>
+                <h3 class="wstep__q" tabindex="-1">כמה אורחים מגיעים? 👥</h3>
                 <div class="guests">
                   <button type="button" class="guests__btn" data-d="-5" aria-label="פחות אורחים">−</button>
-                  <output class="guests__num" id="gNum">60</output>
+                  <output class="guests__num" id="gNum" for="gRange">60</output>
                   <button type="button" class="guests__btn" data-d="5" aria-label="יותר אורחים">+</button>
                 </div>
                 <input type="range" id="gRange" name="guests" min="15" max="400" step="5" value="60" aria-label="מספר אורחים" />
@@ -417,7 +417,7 @@
 
               <!-- 4: package -->
               <section class="wstep" data-step="3">
-                <h3 class="wstep__q">בוחרים כתר 👑</h3>
+                <h3 class="wstep__q" tabindex="-1">בוחרים כתר 👑</h3>
                 <p class="wstep__hint wstep__hint--rec" id="recHint"></p>
                 <div class="opts opts--pkgs" data-field="pkg">
                   <label class="opt" data-key="silver"><input type="radio" name="pkg" value="220" data-name="סילבר" /><span><b>סילבר</b><em>₪220</em><small>4 בשרים · 5 סלטים · 400 גר'</small></span></label>
@@ -429,7 +429,7 @@
 
               <!-- 5: upgrades -->
               <section class="wstep" data-step="4">
-                <h3 class="wstep__q">מוסיפים קצת מלכות? ✨</h3>
+                <h3 class="wstep__q" tabindex="-1">מוסיפים קצת מלכות? ✨</h3>
                 <p class="wstep__sub">על האש (לאדם)</p>
                 <div class="chips" data-field="addons">
                   <label class="chip chip--hot"><input type="checkbox" value="40" data-name="צלעות טלה" /><span>צלעות טלה <small>+₪40</small></span></label>
@@ -457,7 +457,7 @@
 
               <!-- 6: details -->
               <section class="wstep" data-step="5">
-                <h3 class="wstep__q">כמעט סיימנו! למי לשלוח את ההצעה? 📨</h3>
+                <h3 class="wstep__q" tabindex="-1">כמעט סיימנו! למי לשלוח את ההצעה? 📨</h3>
                 <div class="f2">
                   <label class="fld"><input name="name" id="wName" required placeholder=" " autocomplete="name" /><span>שם מלא *</span></label>
                   <label class="fld"><input name="phone" id="wPhone" required type="tel" inputmode="tel" placeholder=" " autocomplete="tel" /><span>טלפון *</span></label>
@@ -465,9 +465,11 @@
                 <label class="fld"><input name="email" type="email" placeholder=" " autocomplete="email" /><span>אימייל (לא חובה)</span></label>
                 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
                 <label class="fld"><textarea name="notes" rows="3" placeholder=" "></textarea><span>בקשות מיוחדות, אלרגיות, הערות</span></label>
-                <p class="muted tiny">בלחיצה, כרטיס האירוע נשלח אלינו בוואטסאפ ונחזור אליכם עם הצעת מחיר מסודרת.</p>
+                <p class="muted tiny">בלחיצה על "שלחו לי הצעת מחיר" הפרטים נשמרים אצלנו, ונפתח וואטסאפ עם כרטיס האירוע לשליחה.</p>
+                <p class="privacy-note" id="wizPrivacy">מסירת הפרטים היא מרצונכם ואינה חובה לפי חוק, אבל בלי שם וטלפון לא נוכל לחזור אליכם. הפרטים (כולל מידע על אלרגיות, אם תכתבו) נשמרים אצל גריל קינג בשירותי Google, ומשמשים רק לטיפול בפנייה, להכנת הצעת מחיר ולביצוע האירוע. זכותכם לעיין במידע ולבקש לתקן אותו. <a href="privacy/">מדיניות הפרטיות</a></p>
               </section>
 
+              <p class="ferr" id="wizErr" role="alert"></p>
               <div class="wiz__nav">
                 <button type="button" class="btn btn--ghost" id="wizPrev">→ חזרה</button>
                 <button type="button" class="btn btn--fire" id="wizNext"><span>המשך</span> ←</button>
@@ -475,14 +477,15 @@
 
               <div class="wiz__done" id="wizDone" hidden>
                 <div class="crown-pop">👑</div>
-                <h3>האירוע שלכם על האש!</h3>
+                <h3 tabindex="-1">האירוע שלכם על האש!</h3>
                 <p>נפתח חלון וואטסאפ עם כרטיס האירוע. לחצו "שליחה", ואנחנו כבר מדליקים את הגחלים ונחזור אליכם בהקדם.</p>
                 <button type="button" class="btn btn--ghost" id="wizAgain">לבנות אירוע נוסף</button>
               </div>
             </form>
 
             <!-- live ticket -->
-            <aside class="ticket" aria-live="polite">
+            <aside class="ticket" aria-label="כרטיס האירוע שלכם">
+              <p class="sr-only" id="tStatus" role="status"></p>
               <div class="ticket__head">
                 <img src="assets/img/logo-dark.png" alt="" />
                 <div><small>כרטיס האירוע שלכם</small><b id="tTitle">אירוע מלכותי</b></div>
@@ -532,9 +535,9 @@
         <p class="kicker center reveal">לקוחות מספרים</p>
         <h2 class="h2 center reveal">אכלו <em>כמו מלכים</em></h2>
         <div class="quotes">
-          <blockquote class="quote reveal"><div class="stars">★★★★★</div><p>"הצוות של גריל קינג עשה זאת ובענק!"</p><footer><b>סיגל לוין</b><span>רכזת רווחה · אירוע חברה</span></footer></blockquote>
-          <blockquote class="quote reveal"><div class="stars">★★★★★</div><p>"האכיל אותנו ממש כמו מלכים!"</p><footer><b>נדב</b><span>מסיבת רווקים</span></footer></blockquote>
-          <blockquote class="quote reveal"><div class="stars">★★★★★</div><p>"מסיבת הפתעה לגיל 50 של אשתי. תזמון מדויק, הקמה מרשימה ותפריט מעולה."</p><footer><b>יהודה</b><span>יום הולדת 50</span></footer></blockquote>
+          <blockquote class="quote reveal"><div class="stars" role="img" aria-label="5 מתוך 5 כוכבים">★★★★★</div><p>"הצוות של גריל קינג עשה זאת ובענק!"</p><footer><b>סיגל לוין</b><span>רכזת רווחה · אירוע חברה</span></footer></blockquote>
+          <blockquote class="quote reveal"><div class="stars" role="img" aria-label="5 מתוך 5 כוכבים">★★★★★</div><p>"האכיל אותנו ממש כמו מלכים!"</p><footer><b>נדב</b><span>מסיבת רווקים</span></footer></blockquote>
+          <blockquote class="quote reveal"><div class="stars" role="img" aria-label="5 מתוך 5 כוכבים">★★★★★</div><p>"מסיבת הפתעה לגיל 50 של אשתי. תזמון מדויק, הקמה מרשימה ותפריט מעולה."</p><footer><b>יהודה</b><span>יום הולדת 50</span></footer></blockquote>
         </div>
       </div>
     </section>
@@ -585,7 +588,7 @@
           <div class="f2">
             <label class="fld"><input name="location" placeholder=" " /><span>מקום האירוע</span></label>
             <label class="fld fld--select">
-              <select name="type">
+              <select name="type" aria-label="סוג האירוע">
                 <option value="">סוג האירוע</option>
                 <option>יום הולדת</option><option>חתונה / אירוסין</option><option>חינה</option>
                 <option>אירוע חברה / גיבוש</option><option>מסיבת רווקים/ות</option><option>הרמת כוסית</option><option>אחר</option>
@@ -593,18 +596,20 @@
             </label>
           </div>
           <label class="fld fld--select">
-            <select name="pkg">
+            <select name="pkg" aria-label="מסלול מועדף (לא חובה)">
               <option value="">מסלול מועדף (לא חובה)</option>
               <option>סילבר</option><option>גולד</option><option>פלטינום</option><option>חגיגת השף</option><option>עוד לא החלטתי</option>
             </select>
           </label>
           <label class="fld"><textarea name="notes" rows="3" placeholder=" "></textarea><span>משהו שחשוב לנו לדעת?</span></label>
           <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <p class="ferr" id="leadErr" role="alert"></p>
           <button class="btn btn--fire btn--block btn--lg" type="submit"><span>שלחו ונחזור אליכם 🔥</span></button>
-          <p class="muted tiny">בלחיצה, הפרטים יישלחו אלינו בוואטסאפ.</p>
+          <p class="muted tiny">בלחיצה הפרטים נשמרים אצלנו, ונפתח וואטסאפ עם הפרטים לשליחה.</p>
+          <p class="privacy-note" id="leadPrivacy">מסירת הפרטים היא מרצונכם ואינה חובה לפי חוק, אבל בלי שם וטלפון לא נוכל לחזור אליכם. הפרטים (כולל מידע על אלרגיות, אם תכתבו) נשמרים אצל גריל קינג בשירותי Google, ומשמשים רק לטיפול בפנייה, להכנת הצעת מחיר ולביצוע האירוע. זכותכם לעיין במידע ולבקש לתקן אותו. <a href="privacy/">מדיניות הפרטיות</a></p>
           <div class="lead-form__done" id="formDone" hidden>
             <div class="crown-pop">👑</div>
-            <h3>תודה! הגחלים כבר מתחממות</h3>
+            <h3 tabindex="-1">תודה! הגחלים כבר מתחממות</h3>
             <p>נפתח חלון וואטסאפ עם הפרטים שלכם. לחצו "שליחה" ונחזור אליכם בהקדם.</p>
           </div>
         </form>
@@ -616,6 +621,7 @@
     <div class="container footer__in">
       <img src="assets/img/logo-dark.png" alt="Grill King" class="footer__logo" loading="lazy" />
       <p>גריל קינג · קייטרינג בשרי על האש · כשרות רבנות</p>
+      <nav class="footer__links" aria-label="מידע משפטי"><a href="accessibility/">הצהרת נגישות</a><a href="privacy/">מדיניות פרטיות</a></nav>
       <p class="muted small">© <span id="year"></span> Grill King · כל הזכויות שמורות · המחירים אינם כוללים מע"מ</p>
     </div>
   </footer>
@@ -624,12 +630,13 @@
   <a class="fab" href="https://wa.me/972526727364" target="_blank" rel="noopener" aria-label="וואטסאפ">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11.6 11.6 0 0 1-4.5-4 5.2 5.2 0 0 1-1.1-2.7 3 3 0 0 1 .9-2.2 1 1 0 0 1 .7-.3h.5c.2 0 .4 0 .6.5l.9 2.1a.6.6 0 0 1 0 .5 2 2 0 0 1-.3.5l-.4.5c-.2.2-.3.4-.1.7a8 8 0 0 0 1.5 1.8 7.2 7.2 0 0 0 2.1 1.3c.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3a2.3 2.3 0 0 1-.2 1.3z"/></svg>
   </a>
+  <button type="button" class="motion" id="motionBtn" aria-pressed="false" aria-label="עצירת אנימציות" title="עצירת אנימציות"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
   <div class="mobile-bar">
     <a href="tel:0526727364">📞 חייגו</a>
     <a href="#build" class="mobile-bar__main">🔥 בונים אירוע</a>
   </div>
 
-  <div class="lightbox" id="lightbox" hidden><button aria-label="סגירה">✕</button><img alt="" /></div>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="תמונה מוגדלת" hidden><button type="button" aria-label="סגירה">✕</button><img alt="" /></div>
 
   <script src="js/config.js"></script>
   <script src="js/fire.js"></script>

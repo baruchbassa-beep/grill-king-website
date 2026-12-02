@@ -10,21 +10,34 @@ body{background:radial-gradient(120% 60% at 50% 0%,#3a1507 0%,#120907 55%) fixed
 @keyframes spin{to{transform:rotate(360deg)}}
 .sign,.done{margin-top:18px;background:#fff;border-radius:18px;padding:22px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
 .sign h2,.done h2{font-family:'Suez One',serif;font-weight:400;margin:0 0 4px}
-.muted{color:var(--muted);margin:0 0 14px}
+.muted{color:#6b5b51;margin:0 0 14px}
 .row{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
 label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
 label small{font-weight:400;color:var(--muted)}
-input{font:inherit;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-size:16px}
-input:focus{outline:2px solid rgba(234,88,12,.3);border-color:var(--fire2)}
+input{font:inherit;border:1.5px solid #9a8574;border-radius:12px;padding:11px 12px;font-size:16px}
+:focus-visible{outline:3px solid #c2410c;outline-offset:2px}
+.link:focus-visible,.legal a:focus-visible{outline-color:#f2c35b}
+#doneTitle:focus{outline:none}
 .pad-wrap{position:relative;margin-top:14px;border:2px dashed #d8c3ad;border-radius:14px;background:#fffaf4;height:190px;touch-action:none}
 #pad{width:100%;height:100%;display:block;border-radius:12px;cursor:crosshair}
-.pad-hint{position:absolute;inset:0;display:grid;place-items:center;color:#c9b39c;font-family:'Suez One',serif;font-size:26px;pointer-events:none}
+.pad-hint{position:absolute;inset:0;display:grid;place-items:center;color:#7d6a58;font-family:'Suez One',serif;font-size:26px;pointer-events:none}
 .clear{position:absolute;top:8px;left:8px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer}
 .agree{flex-direction:row;align-items:flex-start;gap:8px;margin-top:14px;font-weight:500}
 .agree input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--fire)}
+.mode{border:0;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px 20px}
+.mode legend{padding:0;margin-bottom:6px;font-size:14px;font-weight:600}
+.mode label{flex-direction:row;align-items:center;gap:8px;min-height:32px;font-weight:500;cursor:pointer}
+.mode input{width:20px;height:20px;margin:0;accent-color:#c2410c}
+.typed{margin-top:12px}
+.typed__view{margin:10px 0 0;min-height:70px;display:grid;place-items:center;border:2px dashed #d8c3ad;border-radius:14px;background:#fffaf4;font-family:'Suez One',serif;font-size:32px;overflow-wrap:anywhere;text-align:center}
+[hidden]{display:none!important}
+.privacy-note{margin:14px 0 0;font-size:14px;line-height:1.5;color:#6b5b51}
+.privacy-note a{color:#9a3412}
+.legal{margin-top:18px;text-align:center;font-size:14px;color:#e9dcc4}
+.legal a{color:#f2c35b}
 .err{color:#b91c1c;min-height:1.2em;margin:8px 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:14px 26px;font:inherit;font-size:17px;font-weight:700;color:#fff;
-  background:linear-gradient(135deg,var(--fire2),var(--fire));box-shadow:0 12px 24px -10px rgba(234,88,12,.8);cursor:pointer;text-decoration:none;width:100%}
+  background:linear-gradient(135deg,#c2410c,#9a3412);box-shadow:0 12px 24px -10px rgba(234,88,12,.8);cursor:pointer;text-decoration:none;width:100%}
 .btn:disabled{opacity:.6}
 .btn--ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
 .done{text-align:center}
@@ -34,4 +47,8 @@ input:focus{outline:2px solid rgba(234,88,12,.3);border-color:var(--fire2)}
 .tools{text-align:center;margin-top:16px}
 .link{background:none;border:0;color:#f6e8cc;font:inherit;cursor:pointer;text-decoration:underline}
 @media (max-width:560px){.row{grid-template-columns:1fr}.wrap{padding:12px 10px 40px}}
-@media print{body{background:#fff}.wrap{padding:0;max-width:none}.sign,.done,.tools,.state{display:none!important}#doc .gkq{box-shadow:none;border-radius:0}}
+@media print{body{background:#fff}.wrap{padding:0;max-width:none}.sign,.done,.tools,.state,.legal{display:none!important}#doc .gkq{box-shadow:none;border-radius:0}}
+/* stronger contrast for the quote on screen (print and PDF keep the brand colours) */
+@media screen{.gkq{--q-fire:#b23a08;--q-muted:#6b5b51}}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:640px){.gkq-signed{flex-wrap:wrap}.gkq-signed img{max-width:100%}}

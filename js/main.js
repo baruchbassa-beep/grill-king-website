@@ -7,8 +7,6 @@
   /* ---------- lead capture → Google Sheet + email (Apps Script) ---------- */
   function sendLead(data) {
     var url = CFG.leadsEndpoint;
-    data.page = location.href;
-    try { data.ref = document.referrer || ''; } catch (e) {}
     var body = JSON.stringify(data);
     if (!url) return;
     var fallback = function () {
@@ -75,7 +73,23 @@
     var open = nav.classList.toggle('is-open');
     this.setAttribute('aria-expanded', open);
   });
-  $$('#navLinks a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('is-open'); }); });
+  function closeNav() { nav.classList.remove('is-open'); $('#burger').setAttribute('aria-expanded', 'false'); }
+  $$('#navLinks a').forEach(function (a) { a.addEventListener('click', closeNav); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) { closeNav(); $('#burger').focus(); } });
+  nav.addEventListener('focusout', function (e) { if (e.relatedTarget && !nav.contains(e.relatedTarget)) closeNav(); });
+
+  /* ---------- pause all motion ---------- */
+  var motionBtn = $('#motionBtn');
+  function setMotion(off, save) {
+    reduce = off;
+    document.documentElement.classList.toggle('no-motion', off);
+    motionBtn.setAttribute('aria-pressed', off);
+    if (!save) return;
+    if (window.GK) GK.setReduce(off);
+    try { localStorage.setItem('gk-motion', off ? 'off' : 'on'); } catch (e) {}
+  }
+  setMotion(reduce);
+  motionBtn.addEventListener('click', function () { setMotion(!reduce, true); });
   var links = $$('#navLinks a');
   if ('IntersectionObserver' in window) {
     var so = new IntersectionObserver(function (es) {
@@ -111,6 +125,7 @@
   if (!reduce && window.matchMedia('(hover:hover)').matches) {
     $$('[data-tilt]').forEach(function (card) {
       card.addEventListener('pointermove', function (e) {
+        if (reduce) return;
         var r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
         card.style.transform = 'rotateY(' + ((x - 0.5) * 10) + 'deg) rotateX(' + ((0.5 - y) * 10) + 'deg) translateY(-6px)';
         card.style.setProperty('--mx', x * 100 + '%'); card.style.setProperty('--my', y * 100 + '%');
@@ -132,14 +147,43 @@
   window.addEventListener('load', function () { moveInk($('.tab.is-active')); });
   window.addEventListener('resize', function () { moveInk($('.tab.is-active')); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { moveInk($('.tab.is-active')); });
+  // keyboard: one tab stop, arrows move between tabs (RTL: left = next)
+  function roving() { tabs.forEach(function (t) { t.tabIndex = t.classList.contains('is-active') ? 0 : -1; }); }
+  roving();
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', roving);
+    t.addEventListener('keydown', function (e) {
+      var to = { ArrowLeft: i + 1, ArrowRight: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to == null) return;
+      e.preventDefault(); var n = tabs[(to + tabs.length) % tabs.length]; n.click(); n.focus();
+    });
+  });
 
   /* ---------- gallery lightbox ---------- */
-  var lb = $('#lightbox'), lbImg = lb.querySelector('img');
+  var lb = $('#lightbox'), lbImg = lb.querySelector('img'), lbBtn = lb.querySelector('button'), lbFrom = null;
+  function openLb(img) { lbFrom = img; lbImg.src = img.src; lbImg.alt = img.alt; lb.hidden = false; lbBtn.focus(); }
+  function closeLb() { if (lb.hidden) return; lb.hidden = true; if (lbFrom) lbFrom.focus({ preventScroll: true }); }
   $$('.g img').forEach(function (img) {
-    img.addEventListener('click', function () { lbImg.src = img.src; lbImg.alt = img.alt; lb.hidden = false; });
+    img.tabIndex = 0; img.setAttribute('role', 'button'); img.setAttribute('aria-label', 'הגדלת התמונה: ' + img.alt);
+    img.addEventListener('click', function () { openLb(img); });
+    img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(img); } });
   });
-  lb.addEventListener('click', function () { lb.hidden = true; });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.hidden = true; });
+  lb.addEventListener('click', closeLb);
+  lb.addEventListener('keydown', function (e) { if (e.key === 'Tab') { e.preventDefault(); lbBtn.focus(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+
+  /* ---------- shared form helpers ---------- */
+  // Covers a form with its "done" message: the fields behind it leave the tab order.
+  function showDone(box, on) {
+    Array.prototype.forEach.call(box.parentNode.children, function (c) { if (c !== box) c.inert = on; });
+    box.hidden = !on;
+    if (on) box.querySelector('h3').focus({ preventScroll: true });
+  }
+  function setErr(box, msg, fields) {
+    box.textContent = msg;
+    fields.forEach(function (f) { f.el.setAttribute('aria-invalid', !!f.bad); f.el.setAttribute('aria-describedby', box.id); });
+    var first = fields.filter(function (f) { return f.bad; })[0]; if (first) first.el.focus();
+  }
 
   /* =========================================================
      EVENT BUILDER – "בונים אירוע ביחד"
@@ -200,7 +244,7 @@
       el.textContent = txt; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
     }
 
-    var lastTotal = -1;
+    var lastTotal = -1, sayT = 0;
     function render() {
       var s = state();
       // included chips by package
@@ -223,6 +267,10 @@
         $('#tVat').textContent = fmt(s.total * 1.18);
         $('#tPer').textContent = s.per ? fmt(s.per) + ' לאדם' : 'בחרו מסלול לחישוב';
         var tt = $('#tTotal'); tt.classList.remove('bump'); void tt.offsetWidth; tt.classList.add('bump');
+        if (lastTotal !== -1 && s.total) {
+          clearTimeout(sayT);
+          sayT = setTimeout(function () { $('#tStatus').textContent = 'הערכת מחיר: ' + fmt(state().total) + ' לפני מע"מ'; }, 900);
+        }
         lastTotal = s.total;
       }
       $('#tMeat').textContent = s.pkgKey ? '🔥 נעלה על האש כ-' + Math.round(GRAMS[s.pkgKey] * s.guests / 1000) + ' ק"ג בשר בשבילכם' : '';
@@ -272,8 +320,22 @@
     dateIn.addEventListener('change', dateHint);
     $$('input[name="time"]', form).forEach(function (i) { i.addEventListener('change', dateHint); });
 
+    // name each group of choices after the question above it
+    $$('.opts,.chips', form).forEach(function (g, i) {
+      var p = g.previousElementSibling;
+      while (p && !p.matches('.wstep__q,.wstep__sub')) p = p.previousElementSibling;
+      if (!p) return;
+      p.id = p.id || 'wq' + i;
+      g.setAttribute('role', g.querySelector('[type=radio]') ? 'radiogroup' : 'group'); g.setAttribute('aria-labelledby', p.id);
+    });
+
+    // jump ahead only on a real click/tap: arrow keys also fire "change" while browsing the options
+    var tapped = false;
+    form.addEventListener('pointerdown', function () { tapped = true; });
+    form.addEventListener('keydown', function () { tapped = false; });
     form.addEventListener('change', function (e) {
-      if (e.target.name === 'type' && cur === 0) setTimeout(function () { go(1); }, 380);
+      $('#wizErr').textContent = '';
+      if (tapped && e.target.name === 'type' && cur === 0) setTimeout(function () { go(1); }, 380);
       render();
     });
     form.addEventListener('input', render);
@@ -290,25 +352,27 @@
     }
 
     function validate(i) {
-      if (i === 0 && !val('type')) return shake($('[data-field="type"]'));
+      var err = $('#wizErr'); err.textContent = '';
+      if (i === 0 && !val('type')) return err.textContent = 'בחרו סוג אירוע כדי להמשיך', shake($('[data-field="type"]'));
       if (i === 1 && dateIn.value) {
         var d = new Date(dateIn.value + 'T12:00:00');
-        if (d < today) return shake(dateIn.closest('.fld'));
+        if (d < today) return err.textContent = 'התאריך כבר עבר. בחרו תאריך עתידי', shake(dateIn.closest('.fld'));
       }
-      if (i === 3 && !val('pkg')) return shake($('[data-field="pkg"]'));
+      if (i === 3 && !val('pkg')) return err.textContent = 'בחרו מסלול כדי להמשיך', shake($('[data-field="pkg"]'));
       if (i === 5) {
-        var ok = true;
         var n = $('#wName'), p = $('#wPhone');
-        if (n.value.trim().length < 2) { shake(n.closest('.fld')); ok = false; }
-        if (p.value.replace(/\D/g, '').length < 9) { shake(p.closest('.fld')); ok = false; }
-        return ok;
+        var nb = n.value.trim().length < 2, pb = p.value.replace(/\D/g, '').length < 9;
+        if (nb) shake(n.closest('.fld'));
+        if (pb) shake(p.closest('.fld'));
+        setErr(err, [nb && 'נא למלא שם מלא', pb && 'נא למלא מספר טלפון תקין'].filter(Boolean).join('. '), [{ el: n, bad: nb }, { el: p, bad: pb }]);
+        return !nb && !pb;
       }
       return true;
     }
     function shake(el) {
       if (!el) return false;
       el.classList.remove('is-bad'); void el.offsetWidth; el.classList.add('is-bad');
-      el.animate && el.animate([{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 300 });
+      !reduce && el.animate && el.animate([{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 300 });
       setTimeout(function () { el.classList.remove('is-bad'); }, 1200);
       return false;
     }
@@ -323,6 +387,9 @@
       next.querySelector('span').textContent = cur === steps.length - 1 ? 'שלחו לי הצעת מחיר 🔥' : 'המשך';
       if (cur === 3) applyRec();
       if (noScroll) return;
+      $('#wizErr').textContent = '';
+      $('#wizStatus').textContent = 'שלב ' + (cur + 1) + ' מתוך ' + steps.length;
+      steps[cur].querySelector('.wstep__q').focus({ preventScroll: true });
       var wiz = $('#wiz'), r = wiz.getBoundingClientRect();
       if (r.top < 0 || r.top > window.innerHeight * 0.5) window.scrollTo({ top: window.scrollY + r.top - 90, behavior: reduce ? 'auto' : 'smooth' });
     }
@@ -358,10 +425,10 @@
         notes: f.notes.value.trim()
       });
       window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(L.join('\n')), '_blank', 'noopener');
-      $('#wizDone').hidden = false;
+      showDone($('#wizDone'), true);
     }
     $('#wizAgain').addEventListener('click', function () {
-      form.reset(); $('#wizDone').hidden = true; lastIcons = 0; crowd.innerHTML = '';
+      form.reset(); showDone($('#wizDone'), false); lastIcons = 0; crowd.innerHTML = '';
       $('#dateHint').textContent = ''; renderGuests(); go(0);
     });
 
@@ -381,12 +448,11 @@
   if (lead) {
     lead.addEventListener('submit', function (e) {
       e.preventDefault();
-      var f = lead.elements, ok = true;
-      [f.name, f.phone].forEach(function (i) {
-        var bad = i.name === 'phone' ? i.value.replace(/\D/g, '').length < 9 : i.value.trim().length < 2;
-        i.closest('.fld').classList.toggle('is-bad', bad); if (bad) ok = false;
-      });
-      if (!ok) return;
+      var f = lead.elements;
+      var nb = f.name.value.trim().length < 2, pb = f.phone.value.replace(/\D/g, '').length < 9;
+      f.name.closest('.fld').classList.toggle('is-bad', nb); f.phone.closest('.fld').classList.toggle('is-bad', pb);
+      setErr($('#leadErr'), [nb && 'נא למלא שם מלא', pb && 'נא למלא מספר טלפון תקין'].filter(Boolean).join('. '), [{ el: f.name, bad: nb }, { el: f.phone, bad: pb }]);
+      if (nb || pb) return;
       var L = ['👑 *פנייה מהאתר – גריל קינג*', '', '🙋 שם: ' + f.name.value.trim(), '📞 טלפון: ' + f.phone.value.trim()];
       if (f.date.value) L.push('📅 תאריך: ' + f.date.value);
       if (f.guests.value) L.push('👥 אורחים: ' + f.guests.value);
@@ -400,7 +466,7 @@
         city: f.location.value.trim(), type: f.type.value, pkg: f.pkg.value, notes: f.notes.value.trim()
       });
       window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(L.join('\n')), '_blank', 'noopener');
-      $('#formDone').hidden = false;
+      showDone($('#formDone'), true);
     });
   }
 

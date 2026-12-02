@@ -40,6 +40,7 @@
     pad = $('pad'); ctx = pad.getContext('2d');
     var size = function () {
       var r = pad.getBoundingClientRect(), dpr = Math.max(1, window.devicePixelRatio || 1);
+      if (!r.width) return; // hidden while typing a signature
       var img = hasInk ? pad.toDataURL() : null;
       pad.width = r.width * dpr; pad.height = r.height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -59,7 +60,25 @@
   }
   function mark() { hasInk = true; $('padHint').hidden = true; }
 
+  /* ---------- typed signature (for anyone who can't draw) ---------- */
+  function typing() { return document.querySelector('[name=mode]:checked').value === 'type'; }
+  Array.prototype.forEach.call(document.querySelectorAll('[name=mode]'), function (r) {
+    r.addEventListener('change', function () { $('typedBox').hidden = !typing(); $('padBox').hidden = typing(); if (!typing()) window.dispatchEvent(new Event('resize')); });
+  });
+  $('sTyped').addEventListener('input', function () { $('typedView').textContent = this.value; });
+  function typedImage(text) {
+    // The picture says it was typed, so it can't be mistaken for a drawn signature.
+    var c = document.createElement('canvas'), x = c.getContext('2d'), size = 48;
+    c.width = 520; c.height = 130;
+    x.direction = 'rtl'; x.textAlign = 'center'; x.fillStyle = '#1c1917';
+    do { x.font = size + 'px "Suez One", serif'; size -= 2; } while (x.measureText(text).width > 490 && size > 12);
+    x.fillText(text, 260, 66, 500);
+    x.font = '18px Heebo, Arial, sans-serif'; x.fillStyle = '#57483e'; x.fillText('חתימה בהקלדה', 260, 112);
+    return c.toDataURL('image/png');
+  }
+
   function signatureImage() {
+    if (typing()) return typedImage($('sTyped').value.trim());
     // Trim to the ink and scale down so it stays small.
     var w = pad.width, h = pad.height, px = ctx.getImageData(0, 0, w, h).data, minX = w, minY = h, maxX = 0, maxY = 0;
     for (var y = 0; y < h; y += 2) for (var x = 0; x < w; x += 2) if (px[(y * w + x) * 4 + 3] > 20) { if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }
@@ -75,14 +94,17 @@
     e.preventDefault();
     var err = $('sErr'); err.textContent = '';
     var name = $('sName').value.trim();
-    if (name.length < 2) { err.textContent = 'נא למלא שם מלא'; return; }
-    if (!hasInk) { err.textContent = 'נא לחתום באזור החתימה'; return; }
-    if (!$('sAgree').checked) { err.textContent = 'נא לאשר שקראת את ההצעה והתנאים'; return; }
+    var bad = function (el, msg) { err.textContent = msg; el.setAttribute('aria-invalid', 'true'); el.focus(); };
+    ['sName', 'sTyped', 'sAgree'].forEach(function (i) { $(i).removeAttribute('aria-invalid'); });
+    if (name.length < 2) return bad($('sName'), 'נא למלא שם מלא');
+    if (typing() && $('sTyped').value.trim().length < 2) return bad($('sTyped'), 'נא להקליד את שמכם כחתימה');
+    if (!typing() && !hasInk) { err.textContent = 'נא לחתום באזור החתימה, או לבחור בהקלדת השם'; return; }
+    if (!$('sAgree').checked) return bad($('sAgree'), 'נא לאשר שקראת את ההצעה והתנאים');
     var btn = $('sGo'); btn.disabled = true; btn.textContent = 'שולח…';
     post({ action: 'quote.sign', token: token, name: name, idNumber: $('sId').value.trim(), signature: signatureImage(), ua: navigator.userAgent })
       .then(function (r) {
         if (!r.ok) throw new Error(r.error === 'cancelled' ? 'ההצעה בוטלה' : 'החתימה לא נשמרה');
-        return post({ action: 'quote.get', token: token, preview: true }).then(function (g) { show(g.ok ? g : data); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        return post({ action: 'quote.get', token: token, preview: true }).then(function (g) { show(g.ok ? g : data); $('doneTitle').focus(); });
       })
       .catch(function (x) { err.textContent = (x && x.message) || 'אירעה שגיאה, נסו שוב'; btn.disabled = false; btn.textContent = 'אישור וחתימה'; });
   });

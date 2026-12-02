@@ -7,31 +7,40 @@
   <meta name="referrer" content="no-referrer" />
   <title>הצעת מחיר | גריל קינג</title>
   <link rel="icon" href="../assets/img/logo-mark.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Suez+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/fonts.css" />
   <link rel="stylesheet" href="quote.css" />
   <link rel="stylesheet" href="sign.css" />
 </head>
 <body>
-  <div class="wrap">
-    <div id="state" class="state"><div class="spinner"></div><p>טוען את הצעת המחיר…</p></div>
+  <main class="wrap">
+    <h1 class="sr-only">הצעת מחיר מגריל קינג</h1>
+    <div id="state" class="state" role="status"><div class="spinner"></div><p>טוען את הצעת המחיר…</p></div>
     <div id="doc" hidden></div>
 
     <section id="signBox" class="sign" hidden>
-      <h2>✍️ אישור וחתימה דיגיטלית</h2>
-      <p class="muted">קראתם את ההצעה? מלאו שם, חתמו באצבע או בעכבר ולחצו אישור.</p>
+      <h2 id="signTitle">✍️ אישור וחתימה דיגיטלית</h2>
+      <p class="muted">קראתם את ההצעה? מלאו שם, חתמו בציור או בהקלדה ולחצו אישור.</p>
       <form id="signForm" novalidate>
         <div class="row">
-          <label>שם מלא<input id="sName" autocomplete="name" required /></label>
+          <label>שם מלא<input id="sName" autocomplete="name" required aria-describedby="sErr" /></label>
           <label>ת.ז / ח.פ <small>(לא חובה)</small><input id="sId" inputmode="numeric" /></label>
         </div>
-        <div class="pad-wrap">
-          <canvas id="pad" aria-label="אזור חתימה"></canvas>
-          <span class="pad-hint" id="padHint">חתמו כאן</span>
-          <button type="button" class="clear" id="padClear">ניקוי</button>
+        <fieldset class="mode">
+          <legend>איך לחתום?</legend>
+          <label><input type="radio" name="mode" value="draw" checked /> ציור באצבע או בעכבר</label>
+          <label><input type="radio" name="mode" value="type" /> הקלדת השם</label>
+        </fieldset>
+        <div class="typed" id="typedBox" hidden>
+          <label>הקלידו את שמכם המלא כחתימה<input id="sTyped" autocomplete="off" aria-describedby="sErr" /></label>
+          <p class="typed__view" id="typedView" aria-hidden="true"></p>
+        </div>
+        <div class="pad-wrap" id="padBox">
+          <canvas id="pad" role="img" aria-label="אזור לציור חתימה. אפשר לבחור במקום זאת בהקלדת השם"></canvas>
+          <span class="pad-hint" id="padHint" aria-hidden="true">חתמו כאן</span>
+          <button type="button" class="clear" id="padClear" aria-label="ניקוי החתימה">ניקוי</button>
         </div>
         <label class="agree"><input type="checkbox" id="sAgree" /> קראתי ואני מאשר/ת את הצעת המחיר ואת התנאים המפורטים בה</label>
+        <p class="privacy-note">החתימה היא מרצונכם ואינה חובה לפי חוק, אבל בלי שם וחתימה לא נוכל לאשר את ההזמנה כאן. ת.ז / ח.פ לא חובה. השם, החתימה, מועד החתימה ופרטי הדפדפן נשמרים אצל גריל קינג בשירותי Google, לתיעוד ההזמנה ולביצועה. זכותכם לעיין במידע ולבקש לתקן אותו. <a href="../privacy/" target="_blank" rel="noopener">מדיניות הפרטיות (נפתחת בחלון חדש)</a></p>
         <p class="err" id="sErr" role="alert"></p>
         <button class="btn" id="sGo" type="submit">אישור וחתימה</button>
       </form>
@@ -39,7 +48,7 @@
 
     <section id="done" class="done" hidden>
       <div class="done__ic">👑</div>
-      <h2>תודה! ההזמנה אושרה</h2>
+      <h2 id="doneTitle" tabindex="-1">תודה! ההזמנה אושרה</h2>
       <p>קיבלנו את החתימה ונחזור אליכם בהקדם לתיאום המקדמה והפרטים האחרונים.</p>
       <div class="done__btns">
         <a class="btn" href="https://wa.me/972526727364" target="_blank" rel="noopener">💬 וואטסאפ לגריל קינג</a>
@@ -48,7 +57,11 @@
     </section>
 
     <p class="tools" id="tools" hidden><button class="link" onclick="window.print()">🖨️ הדפסה / שמירה כ-PDF</button></p>
-  </div>
+
+    <footer class="legal">
+      <p>פתיחת הקישור נרשמת אצלנו (מועד, סוג מכשיר ודפדפן), כדי שנדע שההצעה הגיעה. <a href="../privacy/">מדיניות פרטיות</a> · <a href="../accessibility/">הצהרת נגישות</a></p>
+    </footer>
+  </main>
 
   <script src="../js/config.js"></script>
   <script src="quote-render.js"></script>

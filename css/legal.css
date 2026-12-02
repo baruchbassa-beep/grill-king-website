@@ -1,0 +1,12 @@
+/* Privacy policy + accessibility statement */
+.legal{width:min(760px,100% - 32px);margin-inline:auto;padding:28px 0 60px}
+.legal__top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.legal__top img{height:64px;width:auto}
+.legal a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.legal h1{font-family:var(--ff-d);font-weight:400;font-size:clamp(2rem,6vw,3rem);line-height:1.15;margin:1.8rem 0 .4rem;color:var(--cream)}
+.legal h2{font-size:1.35rem;margin:2.2rem 0 .5rem;color:var(--cream)}
+.legal p,.legal ul{margin:.5rem 0}
+.legal ul{padding-right:1.3rem}
+.legal li{margin:.35rem 0}
+.legal bdi{white-space:nowrap}
+.todo{background:#ffe08a;color:#1b0b02;padding:.1rem .4rem;border-radius:6px;font-weight:700}

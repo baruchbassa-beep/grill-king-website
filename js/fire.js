@@ -6,6 +6,9 @@
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try { var m = localStorage.getItem('gk-motion'); if (m) reduce = m === 'off'; } catch (e) {}
+  if (reduce) document.documentElement.classList.add('no-motion');
+  var all = [];
 
   /* ---------------- WebGL flames ---------------- */
   var VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
@@ -48,7 +51,7 @@
     this.mouse = [-1, -1];
     this.visible = true;
     this.t0 = performance.now();
-    var gl = canvas.getContext('webgl', { premultipliedAlpha: false, antialias: false, alpha: false });
+    var gl = canvas.getContext('webgl', { premultipliedAlpha: false, antialias: false, alpha: false, preserveDrawingBuffer: true });
     if (!gl) { canvas.classList.add('no-webgl'); return; }
     this.gl = gl;
     var prog = gl.createProgram();
@@ -89,12 +92,13 @@
       host.addEventListener('pointerleave', function () { self.mouse = [-1, -1]; });
     }
     this.running = false;
+    all.push(this);
     this.loop();
   }
   FireShader.prototype.draw = function () {
     var gl = this.gl, t = (performance.now() - this.t0) / 1000;
     gl.uniform2f(this.u.res, this.canvas.width, this.canvas.height);
-    gl.uniform1f(this.u.t, reduce ? 3.0 : t);
+    gl.uniform1f(this.u.t, reduce ? 14.0 : t);
     gl.uniform2f(this.u.mouse, this.mouse[0], this.mouse[1]);
     gl.uniform1f(this.u.power, this.power);
     gl.uniform1f(this.u.scale, this.scale);
@@ -132,7 +136,8 @@
       new IntersectionObserver(function (e) { self.visible = e[0].isIntersecting; if (self.visible) self.loop(); }).observe(canvas);
     }
     this.running = false;
-    if (!reduce) this.loop();
+    all.push(this);
+    this.loop();
   }
   Embers.prototype.make = function (initial, x, y, burst) {
     var big = Math.random() < 0.12;
@@ -168,11 +173,12 @@
     }
   };
   Embers.prototype.loop = function () {
-    if (this.running) return; this.running = true;
+    if (this.running || reduce) return; this.running = true;
     var self = this;
     (function f() {
       if (!self.visible) { self.running = false; return; }
       self.ctx.clearRect(0, 0, self.w, self.h);
+      if (reduce) { self.running = false; self.extra = []; return; }
       self.ctx.globalCompositeOperation = 'lighter';
       self.step(self.p, true);
       self.step(self.extra, false);
@@ -180,5 +186,6 @@
     })();
   };
 
-  window.GK = { FireShader: FireShader, Embers: Embers, reduce: reduce };
+  window.GK = { FireShader: FireShader, Embers: Embers, reduce: reduce,
+    setReduce: function (v) { reduce = GK.reduce = v; all.forEach(function (x) { x.loop(); }); } };
 })();
