@@ -86,7 +86,8 @@
       '</header>');
 
     h.push('<section class="gkq-parties">' +
-      '<div><h3>לכבוד</h3><p><b>' + esc(c.name) + '</b>' + (c.company ? '<br>' + esc(c.company) : '') +
+      '<div><h3>לכבוד</h3><p><b>' + esc(c.name) + '</b>' + (c.role ? '<br>' + esc(c.role) : '') + (c.company ? '<br>' + esc(c.company) : '') +
+      (c.businessId ? '<br>ח״פ / ע״מ: <span dir="ltr">' + esc(c.businessId) + '</span>' : '') + (c.address ? '<br>' + esc(c.address) : '') +
       (c.phone ? '<br><span dir="ltr">' + esc(c.phone) + '</span>' : '') + (c.email ? '<br>' + esc(c.email) : '') + '</p></div>' +
       '<div><h3>פרטי האירוע</h3><dl>' +
       (ev.type ? '<dt>אירוע</dt><dd>' + esc(ev.type) + '</dd>' : '') +
