@@ -351,7 +351,7 @@ function publicMenu_(q) {
   var c = q.customer || {};
   return {
     number: q.number, status: q.status, customer: { name: c.name || '' }, event: q.event || {},
-    packageName: q.packageName || '', picks: q.picks || {}, removed: q.removed || [], vatRate: q.vatRate,
+    packageId: q.packageId || '', packageName: q.packageName || '', picks: q.picks || {}, removed: q.removed || [], vatRate: q.vatRate,
     extras: (q.lines || []).filter(function (l) { return l.extraId; }).map(function (l) { return l.extraId; }),
     catalog: q.pickCatalog || null, reply: q.pickReply || null
   };
@@ -383,16 +383,28 @@ function publicMenuSend_(d) {
     if (!q) return { ok: false, error: 'not found' };
     if (q.status === 'signed' || q.status === 'declined') return { ok: false, error: 'closed' };
     var cat = q.pickCatalog || { menu: [], extras: [] };
-    // רק מנות ותוספות שהופיעו בדף נשמרות
+    // v2: הלקוח בוחר מסלול. v1 (קישורים ישנים): מסלול אחד קבוע
+    var pkg;
+    if (cat.packages) {
+      pkg = cat.packages.filter(function (p) { return p.id === str(d.packageId, 40); })[0];
+      if (!pkg) return { ok: false, error: 'missing package' };
+    } else {
+      pkg = { id: q.packageId || '', name: q.packageName || '', limits: cat.limits || {}, hideExtras: [] };
+    }
+    var lim = pkg.limits || {}, hasLim = Object.keys(lim).length > 0;
+    // רק מנות ותוספות שהופיעו בדף נשמרות, ולא יותר ממה שהמסלול מאפשר
     var picks = {}, inPicks = d.picks || {};
     (cat.menu || []).forEach(function (g) {
+      if (hasLim && !lim[g.id] && g.id !== 'veg') return;
       var allowed = (g.items || []).concat((q.picks || {})[g.id] || []);
       var got = (inPicks[g.id] || []).map(function (i) { return str(i, 100); }).filter(function (i) { return allowed.indexOf(i) >= 0; });
+      if (lim[g.id]) got = got.slice(0, Number(lim[g.id]));
       if (got.length) picks[g.id] = got;
     });
-    var ids = (cat.extras || []).map(function (x) { return x.id; });
+    var hide = pkg.hideExtras || [];
+    var ids = (cat.extras || []).map(function (x) { return x.id; }).filter(function (i) { return hide.indexOf(i) < 0; });
     var extras = (d.extras || []).map(function (i) { return str(i, 40); }).filter(function (i) { return ids.indexOf(i) >= 0; });
-    var reply = { at: iso_(new Date()), name: name, picks: picks, extras: extras, notes: str(d.notes, 2000), count: ((q.pickReply && q.pickReply.count) || 0) + 1 };
+    var reply = { at: iso_(new Date()), name: name, packageId: pkg.id, packageName: pkg.name, picks: picks, extras: extras, notes: str(d.notes, 2000), count: ((q.pickReply && q.pickReply.count) || 0) + 1 };
     q.pickReply = reply;
     quoteWrite_(q);
     log_(q.leadId, q.id, 'בחירה', '📋 ' + name + ' שלח/ה בחירת תפריט להצעה ' + q.number + (reply.count > 1 ? ' (עדכון ' + reply.count + ')' : ''), 'לקוח');
@@ -559,6 +571,7 @@ function notifyMenu_(q) {
   var r = q.pickReply, cat = q.pickCatalog || {}, c = q.customer || {}, ev = q.event || {};
   var rows = (cat.menu || []).filter(function (g) { return r.picks[g.id]; }).map(function (g) { return [g.title, r.picks[g.id].join(', ')]; });
   var ex = (cat.extras || []).filter(function (x) { return r.extras.indexOf(x.id) >= 0; }).map(function (x) { return x.name; });
+  if (r.packageName) rows.unshift(['מסלול', r.packageName]);
   if (ex.length) rows.push(['תוספות ושדרוגים', ex.join(', ')]);
   if (r.notes) rows.push(['הערות', r.notes]);
   MailApp.sendEmail({

@@ -23,5 +23,25 @@
 .pk-send h2{margin-bottom:0}
 textarea{font:inherit;border:1.5px solid #9a8574;border-radius:12px;padding:11px 12px;font-size:16px;resize:vertical}
 .pk-send .btn{margin-top:4px}
-@media (max-width:640px){.pk-group{padding:14px 16px 4px}.pk-chip{font-size:14px}}
+/* steps: 1 package → 2 dishes → 3 upgrades → 4 send */
+.pk-step{border:0;margin:0;padding:18px 30px 4px;min-width:0}
+.pk-step>legend,.pk-step>h2{display:flex;align-items:center;gap:10px;width:100%;padding:0;margin:0 0 10px;font-family:'Suez One','Heebo',serif;font-size:21px;font-weight:400;color:var(--q-dark)}
+.pk-step>h2 small{font-family:'Heebo',Arial,sans-serif;font-size:14px;color:#6b5b51}
+.pk-n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#c2410c;color:#fff;font-family:'Heebo',Arial,sans-serif;font-size:16px;font-weight:800;flex:none}
+.pk-send h2 .pk-n{margin-left:0}
+.pk-step .pk-group{padding:10px 0 4px}
+.pk-h3,.pk-step .pk-group legend{font-size:17px}
+.pk-h3{font-family:'Suez One','Heebo',serif;font-weight:400;color:var(--q-dark);margin:0 0 6px}
+.pk-of{font-family:'Heebo',Arial,sans-serif;font-size:13px;color:#6b5b51;font-weight:500}
+.pk-pad{padding:4px 0}
+.pk-pkgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.pk-pkg{position:relative;display:flex;flex-direction:column;gap:4px;padding:14px 16px 14px 14px;border:1.5px solid #c9b29c;border-radius:14px;background:#fff;cursor:pointer}
+.pk-pkg input{position:absolute;top:16px;left:14px;width:20px;height:20px;margin:0;accent-color:#c2410c}
+.pk-pkg__top{display:flex;flex-direction:column;padding-left:28px}
+.pk-pkg__top b{font-family:'Suez One','Heebo',serif;font-weight:400;font-size:19px;color:var(--q-dark)}
+.pk-pkg__top span{font-weight:800;color:#c2410c}
+.pk-pkg small{color:#6b5b51;font-size:13px;line-height:1.45}
+.pk-pkg:has(input:checked){border-color:#c2410c;background:#fff4ea;box-shadow:0 0 0 2px #c2410c inset}
+.pk-pkg:has(input:focus-visible){outline:3px solid #1d4ed8;outline-offset:2px}
+@media (max-width:640px){.pk-group{padding:14px 16px 4px}.pk-step{padding:16px 16px 4px}.pk-step .pk-group{padding:10px 0 4px}.pk-chip{font-size:14px}}
 #doc .gkq-intro{padding-bottom:6px}
