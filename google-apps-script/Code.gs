@@ -12,6 +12,7 @@
  * API (POST, גוף JSON כטקסט):
  *   בלי action          – ליד מהאתר (ציבורי)
  *   quote.get / quote.sign – דף החתימה באתר (ציבורי, לפי token)
+ *   menu.get / menu.send   – דף "תפריט לבחירה" באתר (ציבורי, לפי pickToken נפרד)
  *   כל השאר             – תוכנת ה-CRM, דורש key (Script property CRM_KEY, נוצר ב-crmSetup)
  *
  * התקנה: ראו google-apps-script/README.md. אחרי כל שינוי: Deploy → Manage deployments → עריכה → New version.
@@ -46,6 +47,8 @@ function doPost(e) {
     if (!a) return json_(websiteLead_(d));
     if (a === 'quote.get') return json_(publicQuoteGet_(d));
     if (a === 'quote.sign') return json_(publicQuoteSign_(d));
+    if (a === 'menu.get') return json_(publicMenuGet_(d));
+    if (a === 'menu.send') return json_(publicMenuSend_(d));
 
     var key = PropertiesService.getScriptProperties().getProperty('CRM_KEY');
     if (!key || d.key !== key) return json_({ ok: false, error: 'unauthorized' });
@@ -60,6 +63,8 @@ function doPost(e) {
       'quote.delete': function (x) { deleteRow_(T.quotes, x.id); return { ok: true }; },
       'quote.sent': function (x) { return { ok: true, quote: quoteMarkSent_(x.id, x.channel, x.to, x.by) }; },
       'quote.email': quoteEmail_,
+      'quote.menuLink': function (x) { return { ok: true, quote: quoteMenuLink_(x.id, x.catalog, x.by) }; },
+      'menu.sent': function (x) { return { ok: true, quote: menuMarkSent_(x.id, x.channel, x.to, x.by) }; },
       'quote.signature': function (x) { return { ok: true, signature: sigGet_(x.id) }; },
       'settings.save': function (x) { if (!x.name) throw new Error('missing name'); settingsSet_(x.name, x.value); return { ok: true }; }
     };
@@ -147,6 +152,7 @@ function quoteSave_(q, by) {
       q.token = prev.token; q.number = prev.number; q.createdAt = prev.createdAt;
       q.sentAt = prev.sentAt; q.viewedAt = prev.viewedAt; q.signedAt = prev.signedAt; q.signer = prev.signer;
       q.views = prev.views; q.viewCount = prev.viewCount; q.lastViewedAt = prev.lastViewedAt; q.sends = prev.sends; q.lastSentAt = prev.lastSentAt;
+      q.pickToken = prev.pickToken; q.pickReply = prev.pickReply; q.pickSends = prev.pickSends; q.pickViews = prev.pickViews; q.pickViewedAt = prev.pickViewedAt;
       // הסטטוס נקבע בשרת (שליחה/צפייה/חתימה). מהתוכנה אפשר רק לבטל הצעה או להחזיר מבוטלת לטיוטה.
       if (prev.status === 'signed') throw new Error('הצעה חתומה נעולה לעריכה – צרו עותק חדש');
       if (q.status === 'declined') { /* ביטול */ }
@@ -188,19 +194,21 @@ function quoteEmail_(x) {
   if (!x.to) throw new Error('missing email');
   var s = settingsAll_();
   var co = s.company || {};
-  var link = signLink_(q, s);
+  var menu = x.kind === 'menu';
+  if (menu && !q.pickToken) throw new Error('אין קישור לתפריט – צרו אותו קודם');
+  var link = menu ? menuLink_(q, s) : signLink_(q, s);
   var html = '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:15px;color:#222;line-height:1.6">' +
     esc_(x.message || '').replace(/\n/g, '<br>') +
-    '<p style="margin:22px 0"><a href="' + link + '" style="background:#ea580c;color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:bold">לצפייה בהצעה ולחתימה דיגיטלית</a></p>' +
+    '<p style="margin:22px 0"><a href="' + link + '" style="background:#ea580c;color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:bold">' + (menu ? 'לבחירת התפריט' : 'לצפייה בהצעה ולחתימה דיגיטלית') + '</a></p>' +
     '<p style="color:#888;font-size:13px">' + esc_(co.name || 'גריל קינג') + (co.phone ? ' · ' + esc_(co.phone) : '') + (co.website ? ' · ' + esc_(co.website) : '') + '</p></div>';
   var mail = {
-    to: x.to, subject: x.subject || ('הצעת מחיר ' + q.number + ' – ' + (co.name || 'גריל קינג')),
+    to: x.to, subject: x.subject || ((menu ? 'תפריט לבחירה' : 'הצעת מחיר ' + q.number) + ' – ' + (co.name || 'גריל קינג')),
     htmlBody: html, name: co.name || 'גריל קינג'
   };
   if (co.email) mail.replyTo = co.email;
   if (x.pdfBase64) mail.attachments = [Utilities.newBlob(Utilities.base64Decode(x.pdfBase64), 'application/pdf', x.pdfName || ('הצעת מחיר ' + q.number + '.pdf'))];
   MailApp.sendEmail(mail);
-  return { ok: true, quote: quoteMarkSent_(q.id, 'מייל', x.to, x.by) };
+  return { ok: true, quote: menu ? menuMarkSent_(q.id, 'מייל', x.to, x.by) : quoteMarkSent_(q.id, 'מייל', x.to, x.by) };
 }
 
 /* ============================ PUBLIC (SIGN) ============================ */
@@ -297,6 +305,101 @@ function sigGet_(quoteId) {
 function signLink_(q, s) {
   var base = ((s || settingsAll_()).signBaseUrl || 'https://grillking.net/q/').replace(/#.*$/, '');
   return base + '#' + q.token;
+}
+
+/* ========================= MENU TO PICK FROM ========================= */
+// "תפריט לבחירה": הלקוח רואה את כל התפריט, מסמן מה הוא רוצה ושולח. התשובה נשמרת בהצעה (pickReply)
+// ובתוכנה מחילים אותה על ההצעה. הקישור משתמש ב-pickToken נפרד, כך שאי אפשר לחתום דרכו.
+
+function quoteMenuLink_(id, catalog, by) {
+  var q = findData_(T.quotes, id);
+  if (!q) throw new Error('quote not found');
+  if (q.status === 'signed') throw new Error('ההצעה כבר נחתמה');
+  q.pickToken = q.pickToken || token_();
+  if (catalog) q.pickCatalog = catalog;
+  q.updatedAt = iso_(new Date());
+  quoteWrite_(q);
+  return q;
+}
+
+function menuMarkSent_(id, channel, to, by) {
+  var q = findData_(T.quotes, id);
+  if (!q || !q.pickToken) throw new Error('quote not found');
+  q.pickSends = (q.pickSends || []).concat([{ at: iso_(new Date()), channel: channel, to: to || '' }]);
+  quoteWrite_(q);
+  log_(q.leadId, q.id, 'שליחה', 'תפריט לבחירה (הצעה ' + q.number + ') נשלח ב' + channel + (to ? ' אל ' + to : ''), by);
+  leadStatusAtLeast_(q.leadId, 'בטיפול', by);
+  return q;
+}
+
+function menuLink_(q, s) {
+  var base = ((s || settingsAll_()).signBaseUrl || 'https://grillking.net/q/').replace(/#.*$/, '');
+  if (!/\/$/.test(base)) base += '/';
+  return base + 'menu/#' + q.pickToken;
+}
+
+function findQuoteByPickToken_(token) {
+  if (!token || String(token).length < 16 || !/^[a-f0-9]+$/i.test(token)) return null;
+  var sh = tab_(T.quotes), n = sh.getLastRow(), col = T.quotes.headers.length;
+  if (n < 2) return null;
+  var data = sh.getRange(2, col, n - 1, 1).getValues(), needle = '"pickToken":"' + token + '"';
+  for (var i = 0; i < data.length; i++) if (String(data[i][0]).indexOf(needle) >= 0) return JSON.parse(data[i][0]);
+  return null;
+}
+
+function publicMenu_(q) {
+  var c = q.customer || {};
+  return {
+    number: q.number, status: q.status, customer: { name: c.name || '' }, event: q.event || {},
+    packageName: q.packageName || '', picks: q.picks || {}, removed: q.removed || [], vatRate: q.vatRate,
+    extras: (q.lines || []).filter(function (l) { return l.extraId; }).map(function (l) { return l.extraId; }),
+    catalog: q.pickCatalog || null, reply: q.pickReply || null
+  };
+}
+
+function publicMenuGet_(d) {
+  var q = findQuoteByPickToken_(d.token);
+  if (!q) return { ok: false, error: 'not found' };
+  if (!d.preview) {
+    withLock_(function () {
+      q = findQuoteByPickToken_(d.token);
+      var now = iso_(new Date()), dev = device_(d.ua);
+      q.pickViewedAt = q.pickViewedAt || now;
+      q.pickViews = (q.pickViews || 0) + 1;
+      quoteWrite_(q);
+      log_(q.leadId, q.id, 'צפייה', 'התפריט לבחירה (הצעה ' + q.number + ') נפתח (צפייה ' + q.pickViews + ') · ' + dev, 'לקוח');
+    });
+  }
+  var s = settingsAll_();
+  return { ok: true, menu: publicMenu_(q), company: s.company || {} };
+}
+
+function publicMenuSend_(d) {
+  var str = function (v, max) { return String(v == null ? '' : v).trim().slice(0, max); };
+  var name = str(d.name, 100);
+  if (name.length < 2) return { ok: false, error: 'missing name' };
+  var out = withLock_(function () {
+    var q = findQuoteByPickToken_(d.token);
+    if (!q) return { ok: false, error: 'not found' };
+    if (q.status === 'signed' || q.status === 'declined') return { ok: false, error: 'closed' };
+    var cat = q.pickCatalog || { menu: [], extras: [] };
+    // רק מנות ותוספות שהופיעו בדף נשמרות
+    var picks = {}, inPicks = d.picks || {};
+    (cat.menu || []).forEach(function (g) {
+      var allowed = (g.items || []).concat((q.picks || {})[g.id] || []);
+      var got = (inPicks[g.id] || []).map(function (i) { return str(i, 100); }).filter(function (i) { return allowed.indexOf(i) >= 0; });
+      if (got.length) picks[g.id] = got;
+    });
+    var ids = (cat.extras || []).map(function (x) { return x.id; });
+    var extras = (d.extras || []).map(function (i) { return str(i, 40); }).filter(function (i) { return ids.indexOf(i) >= 0; });
+    var reply = { at: iso_(new Date()), name: name, picks: picks, extras: extras, notes: str(d.notes, 2000), count: ((q.pickReply && q.pickReply.count) || 0) + 1 };
+    q.pickReply = reply;
+    quoteWrite_(q);
+    log_(q.leadId, q.id, 'בחירה', '📋 ' + name + ' שלח/ה בחירת תפריט להצעה ' + q.number + (reply.count > 1 ? ' (עדכון ' + reply.count + ')' : ''), 'לקוח');
+    return { ok: true, _q: q };
+  });
+  if (out._q) { try { notifyMenu_(out._q); } catch (e) {} delete out._q; }
+  return out;
 }
 
 /* =============================== LOG =============================== */
@@ -446,6 +549,26 @@ function notifySigned_(q) {
       '<p><b>' + esc_(q.signer.name) + '</b> חתם/ה על הצעה <b>' + esc_(q.number) + '</b></p>' +
       '<p>' + esc_(c.name || '') + ' · ' + esc_(c.phone || '') + '<br>' + esc_(ev.type || '') + ' · ' + esc_(ev.date || '') + ' · ' + esc_(ev.guests || '') + ' אורחים<br>' +
       'סה"כ כולל מע"מ: <b>₪' + Number(tot.total || 0).toLocaleString('he-IL') + '</b></p></div>',
+    name: 'Grill King – CRM'
+  });
+}
+
+function notifyMenu_(q) {
+  var to = NOTIFY_EMAIL || Session.getEffectiveUser().getEmail();
+  if (!to) return;
+  var r = q.pickReply, cat = q.pickCatalog || {}, c = q.customer || {}, ev = q.event || {};
+  var rows = (cat.menu || []).filter(function (g) { return r.picks[g.id]; }).map(function (g) { return [g.title, r.picks[g.id].join(', ')]; });
+  var ex = (cat.extras || []).filter(function (x) { return r.extras.indexOf(x.id) >= 0; }).map(function (x) { return x.name; });
+  if (ex.length) rows.push(['תוספות ושדרוגים', ex.join(', ')]);
+  if (r.notes) rows.push(['הערות', r.notes]);
+  MailApp.sendEmail({
+    to: to,
+    subject: '📋 ' + (c.name || r.name) + ' בחר/ה תפריט' + (ev.type ? ' – ' + ev.type : '') + (ev.guests ? ' – ' + ev.guests + ' סועדים' : ''),
+    htmlBody: '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:15px;color:#222">' +
+      '<h2 style="color:#c2410c;margin:0 0 10px">📋 בחירת תפריט מהלקוח</h2>' +
+      '<p><b>' + esc_(r.name) + '</b> שלח/ה בחירה להצעה <b>' + esc_(q.number) + '</b>' + (r.count > 1 ? ' (עדכון ' + r.count + ')' : '') + '</p>' +
+      '<table cellpadding="6" style="border-collapse:collapse">' + rows.map(function (x) { return '<tr><td style="color:#777;white-space:nowrap;vertical-align:top">' + esc_(x[0]) + '</td><td><b>' + esc_(x[1]) + '</b></td></tr>'; }).join('') + '</table>' +
+      '<p style="color:#777">בתוכנה: פתחו את ההצעה ולחצו "החלה על ההצעה".</p></div>',
     name: 'Grill King – CRM'
   });
 }

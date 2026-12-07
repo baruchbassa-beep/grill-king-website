@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>תפריט לבחירה | גריל קינג</title>
+  <link rel="icon" href="../../assets/img/logo-mark.png" />
+  <link rel="stylesheet" href="../../css/fonts.css" />
+  <link rel="stylesheet" href="../quote.css" />
+  <link rel="stylesheet" href="../sign.css" />
+  <link rel="stylesheet" href="menu.css" />
+</head>
+<body>
+  <main class="wrap">
+    <div id="state" class="state" role="status"><div class="spinner"></div><p>טוען את התפריט…</p></div>
+
+    <article class="gkq" id="doc" hidden>
+      <header class="gkq-head">
+        <img class="gkq-logo" src="../../assets/img/logo-dark.png" alt="גריל קינג" />
+        <div class="gkq-title"><h1><span>תפריט לבחירה</span></h1><b id="pkgTitle"></b><small id="docNo"></small></div>
+      </header>
+      <section class="gkq-parties">
+        <div><h2 class="h3">לכבוד</h2><p><b id="custName"></b></p></div>
+        <div><h2 class="h3">פרטי האירוע</h2><dl id="evInfo"></dl></div>
+      </section>
+      <p class="gkq-intro">זו הצעה לדוגמה עם כל התפריט שלנו. סמנו את המנות שתרצו באירוע, הוסיפו שדרוגים אם תרצו, ושלחו לנו. אחרי זה נשלח לכם הצעת מחיר מסודרת לאישור. אפשר לשנות את הבחירה גם אחרי השליחה.</p>
+
+      <form id="pickForm" novalidate>
+        <div id="groups"></div>
+
+        <section class="gkq-sec pk-sum" id="sumBox" hidden aria-labelledby="sumTitle">
+          <h2 id="sumTitle">הערכת מחיר</h2>
+          <dl id="sum"></dl>
+          <p class="pk-small">הערכה בלבד, לפי הבחירה שלכם. המחיר הסופי יופיע בהצעת המחיר שנשלח לאישור.</p>
+        </section>
+
+        <section class="gkq-sec pk-send" aria-labelledby="sendTitle">
+          <h2 id="sendTitle">שליחה לגריל קינג</h2>
+          <label>השם שלכם<input id="pName" autocomplete="name" required aria-describedby="pErr" /></label>
+          <label>הערות ובקשות <small>(לא חובה)</small><textarea id="pNotes" rows="3" maxlength="2000"></textarea></label>
+          <p class="privacy-note">הבחירה, ההערות והשם שלכם נשמרים אצל גריל קינג בשירותי Google, כדי להכין לכם הצעת מחיר. זכותכם לעיין במידע ולבקש לתקן אותו. <a href="../../privacy/" target="_blank" rel="noopener">מדיניות הפרטיות (נפתחת בחלון חדש)</a></p>
+          <p class="err" id="pErr" role="alert"></p>
+          <button class="btn" id="pGo" type="submit">שליחת הבחירה</button>
+        </section>
+      </form>
+    </article>
+
+    <section id="done" class="done" hidden>
+      <div class="done__ic">👑</div>
+      <h2 id="doneTitle" tabindex="-1">תודה! קיבלנו את הבחירה שלכם</h2>
+      <p>נכין לכם הצעת מחיר מסודרת ונחזור אליכם בהקדם.</p>
+      <div class="done__btns">
+        <button class="btn btn--ghost" id="again" type="button">שינוי הבחירה</button>
+        <a class="btn" href="https://wa.me/972526727364" target="_blank" rel="noopener">💬 וואטסאפ לגריל קינג</a>
+      </div>
+    </section>
+
+    <footer class="legal">
+      <p>פתיחת הקישור נרשמת אצלנו (מועד, סוג מכשיר ודפדפן), כדי שנדע שהתפריט הגיע. <a href="../../privacy/">מדיניות פרטיות</a> · <a href="../../accessibility/">הצהרת נגישות</a></p>
+    </footer>
+  </main>
+
+  <script src="../../js/config.js"></script>
+  <script src="../quote-render.js"></script>
+  <script src="menu.js"></script>
+</body>
+</html>
